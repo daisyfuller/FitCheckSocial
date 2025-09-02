@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(330, 30%, 97%);
+  --foreground: hsl(320, 20%, 15%);
+  --card: hsl(330, 50%, 95%);
+  --card-foreground: hsl(320, 20%, 15%);
+  --popover: hsl(330, 30%, 97%);
+  --popover-foreground: hsl(320, 20%, 15%);
+  --primary: hsl(340, 80%, 65%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(190, 70%, 55%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(320, 15%, 85%);
+  --muted-foreground: hsl(320, 10%, 45%);
+  --accent: hsl(120, 40%, 60%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(320, 20%, 80%);
+  --input: hsl(320, 20%, 90%);
+  --ring: hsl(340, 80%, 65%);
+  --chart-1: hsl(340, 80%, 65%);
+  --chart-2: hsl(190, 70%, 55%);
+  --chart-3: hsl(120, 40%, 60%);
+  --chart-4: hsl(42, 92%, 56%);
+  --chart-5: hsl(341, 75%, 51%);
+  --sidebar: hsl(330, 50%, 95%);
+  --sidebar-foreground: hsl(320, 20%, 15%);
+  --sidebar-primary: hsl(340, 80%, 65%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(320, 15%, 85%);
+  --sidebar-accent-foreground: hsl(340, 80%, 65%);
+  --sidebar-border: hsl(320, 20%, 80%);
+  --sidebar-ring: hsl(340, 80%, 65%);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --radius: 12px;
+  --shadow-2xs: 0px 2px 0px 0px hsl(340, 80%, 65% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(340, 80%, 65% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(340, 80%, 65% / 0.00), 0px 1px 2px -1px hsl(340, 80%, 65% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(340, 80%, 65% / 0.00), 0px 1px 2px -1px hsl(340, 80%, 65% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(340, 80%, 65% / 0.00), 0px 2px 4px -1px hsl(340, 80%, 65% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(340, 80%, 65% / 0.00), 0px 4px 6px -1px hsl(340, 80%, 65% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(340, 80%, 65% / 0.00), 0px 8px 10px -1px hsl(340, 80%, 65% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(340, 80%, 65% / 0.00);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: hsl(320, 20%, 8%);
+  --foreground: hsl(330, 30%, 92%);
+  --card: hsl(320, 20%, 12%);
+  --card-foreground: hsl(330, 30%, 92%);
+  --popover: hsl(320, 20%, 8%);
+  --popover-foreground: hsl(330, 30%, 92%);
+  --primary: hsl(340, 80%, 65%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(190, 70%, 55%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(320, 15%, 20%);
+  --muted-foreground: hsl(320, 10%, 65%);
+  --accent: hsl(120, 40%, 60%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(320, 20%, 25%);
+  --input: hsl(320, 20%, 15%);
+  --ring: hsl(340, 80%, 65%);
+  --sidebar: hsl(320, 20%, 12%);
+  --sidebar-foreground: hsl(330, 30%, 92%);
+  --sidebar-primary: hsl(340, 80%, 65%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(320, 15%, 20%);
+  --sidebar-accent-foreground: hsl(340, 80%, 65%);
+  --sidebar-border: hsl(320, 20%, 25%);
+  --sidebar-ring: hsl(340, 80%, 65%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .app-container {
+    @apply max-w-[430px] mx-auto min-h-screen bg-background;
+  }
+
+  .masonry-grid {
+    column-count: 2;
+    column-gap: 1rem;
+    break-inside: avoid;
+  }
+
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .masonry-grid {
+      column-count: 3;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .masonry-grid {
+      column-count: 4;
+    }
+  }
+
+  .brand-tag {
+    @apply bg-white/90 backdrop-blur-sm;
+  }
+
+  .day-badge {
+    background: linear-gradient(135deg, #FFE082, #FFC107);
+    @apply text-amber-800;
+  }
+
+  .night-badge {
+    background: linear-gradient(135deg, #5C6BC0, #3F51B5);
+    @apply text-white;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
