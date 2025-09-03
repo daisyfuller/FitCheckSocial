@@ -61,7 +61,8 @@ export default function Home() {
             <img 
               src="/public-objects/fit-logo.png"
               alt="fit check logo"
-              className="w-12 h-12 object-contain"
+              className="w-14 h-14 object-contain"
+              style={{maxWidth: '56px', maxHeight: '56px'}}
             />
             <div>
               <h1 className="text-white text-2xl font-bold tracking-tight">fit check</h1>
@@ -105,14 +106,16 @@ export default function Home() {
             </div>
           ) : Array.isArray(posts) && posts.length === 0 ? (
             <div className="text-center py-16">
-              <div className="w-12 h-12 mx-auto mb-6 animate-pulse-glow bg-white/10 backdrop-blur-sm rounded-2xl flex items-center justify-center">
-                <img 
-                  src="/public-objects/fit-logo.png"
-                  alt="fit check logo"
-                  className="w-10 h-10 object-contain"
-                  style={{filter: 'drop-shadow(0 0 10px rgba(255,255,255,0.3))'}}
-                />
-              </div>
+              <img 
+                src="/public-objects/fit-logo.png"
+                alt="fit check logo"
+                className="w-14 h-14 mx-auto mb-6 animate-pulse-glow object-contain"
+                style={{
+                  maxWidth: '56px', 
+                  maxHeight: '56px',
+                  filter: 'brightness(0) saturate(100%) invert(84%) sepia(57%) saturate(4841%) hue-rotate(292deg) brightness(101%) contrast(101%)'
+                }}
+              />
               <h3 className="text-3xl font-bold mb-3 tracking-tight">no fits yet!</h3>
               <p className="text-muted-foreground text-lg mb-6 max-w-sm mx-auto leading-relaxed">
                 be the first to share your style and inspire the community
