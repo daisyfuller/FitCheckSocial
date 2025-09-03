@@ -108,7 +108,7 @@ export default function Home() {
             <div className="text-center py-16">
               <div className="mx-auto mb-6 animate-pulse-glow w-16 h-16 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
                 <div className="text-4xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                  fc
+                  f✓
                 </div>
               </div>
               <h3 className="text-3xl font-bold mb-3 tracking-tight">no fits yet!</h3>
