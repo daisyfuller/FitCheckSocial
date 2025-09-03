@@ -55,14 +55,14 @@ export default function Home() {
   return (
     <div className="app-container">
       {/* Enhanced Header */}
-      <header className="header-primary px-4 py-2 sticky top-0 z-50 border-b border-white/20">
+      <header className="header-primary px-4 py-1 sticky top-0 z-50 border-b border-white/20">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <img 
               src="/public-objects/fit-logo.png"
               alt="fit check logo"
               className="object-contain"
-              style={{width: '80px', height: '80px'}}
+              style={{width: '120px', height: '120px'}}
             />
             <div>
               <h1 className="text-white text-2xl font-bold tracking-tight">fit check</h1>
