@@ -18,7 +18,7 @@ export default function Landing() {
         {/* Header */}
         <header className="flex items-center justify-center py-8 relative z-10">
           <div className="flex items-center space-x-4 animate-bounce-in">
-            <FitLogo size="xl" className="animate-float" />
+            <FitLogo size="xl" className="animate-float w-28 h-28" />
             <div>
               <h1 className="text-5xl font-bold text-foreground tracking-tight">check</h1>
               <p className="text-sm text-muted-foreground tracking-wide font-medium">STYLE COLLECTIVE</p>

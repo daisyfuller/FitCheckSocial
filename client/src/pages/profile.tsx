@@ -91,7 +91,7 @@ export default function Profile() {
                 <ArrowLeft className="w-5 h-5" />
               </Button>
             )}
-            <FitLogo size="sm" />
+            <FitLogo size="sm" className="w-8 h-8" />
             <div>
               <h1 className="text-white text-2xl text-chunky text-glow-pink">
                 {isOwnProfile ? "your profile" : "profile"}

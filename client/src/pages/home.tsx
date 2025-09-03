@@ -39,7 +39,7 @@ export default function Home() {
       <div className="app-container">
         <div className="min-h-screen flex items-center justify-center">
           <div className="text-center animate-pulse-glow">
-            <FitLogo size="lg" className="mx-auto mb-4" />
+            <FitLogo size="lg" className="mx-auto mb-4 w-16 h-16" />
             <p className="text-muted-foreground">loading your style feed...</p>
             <div className="mt-4 flex justify-center space-x-1">
               <div className="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
@@ -58,7 +58,7 @@ export default function Home() {
       <header className="header-primary px-4 py-4 sticky top-0 z-50 border-b border-white/20">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <FitLogo size="sm" />
+            <FitLogo size="sm" className="w-8 h-8" />
             <div>
               <h1 className="text-white text-2xl font-bold tracking-tight">fit check</h1>
               <p className="text-white/70 text-xs font-medium tracking-wider">STYLE FEED</p>
@@ -101,7 +101,7 @@ export default function Home() {
             </div>
           ) : Array.isArray(posts) && posts.length === 0 ? (
             <div className="text-center py-16">
-              <FitLogo size="xl" className="mx-auto mb-6 animate-pulse-glow" />
+              <FitLogo size="xl" className="mx-auto mb-6 animate-pulse-glow w-20 h-20" />
               <h3 className="text-3xl font-bold mb-3 tracking-tight">no fits yet!</h3>
               <p className="text-muted-foreground text-lg mb-6 max-w-sm mx-auto leading-relaxed">
                 be the first to share your style and inspire the community
