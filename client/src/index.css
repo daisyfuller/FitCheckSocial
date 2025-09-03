@@ -1,11 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&family=Nunito:wght@200;300;400;500;600;700;800;900&family=Righteous&family=Fredoka:wght@300;400;500;600;700&family=Outfit:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Y2K Baby Pink Theme */
+  /* Clean Pink Theme */
   --background: linear-gradient(135deg, hsl(330, 40%, 98%) 0%, hsl(340, 30%, 96%) 100%);
   --background-solid: hsl(330, 40%, 98%);
   --foreground: hsl(320, 30%, 12%);
@@ -68,17 +68,14 @@
   --sidebar-border: hsl(320, 30%, 85%);
   --sidebar-ring: hsl(340, 100%, 70%);
   
-  /* Y2K Typography */
+  /* Clean Modern Typography */
   --font-sans: "Inter", system-ui, sans-serif;
   --font-serif: Georgia, serif;
-  --font-mono: "Orbitron", monospace;
-  --font-display: "Righteous", "Fredoka", system-ui, sans-serif; /* Chunky Y2K display font */
-  --font-cyber: "Orbitron", monospace;
-  --font-bubble: "Fredoka", "Nunito", system-ui, sans-serif; /* Soft, bubbly font */
-  --font-chunky: "Outfit", "Nunito", system-ui, sans-serif; /* Modern chunky sans */
-  --font-retro: "Righteous", system-ui, sans-serif; /* Retro display font */
+  --font-mono: "Space Grotesk", monospace;
+  --font-display: "Space Grotesk", system-ui, sans-serif; /* Clean display font */
+  --font-heading: "Space Grotesk", system-ui, sans-serif; /* Bold headings */
   
-  /* Y2K Design Elements */
+  /* Design Elements */
   --radius: 16px;
   --radius-lg: 20px;
   --radius-xl: 24px;
@@ -322,56 +319,24 @@
     transform: translateY(-2px) scale(1.1);
   }
 
-  /* Enhanced Y2K Typography Classes */
+  /* Clean Typography Classes */
   .font-display {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.02em;
-  }
-
-  .font-cyber {
-    font-family: var(--font-cyber);
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
-  .font-bubble {
-    font-family: var(--font-bubble);
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-
-  .font-chunky {
-    font-family: var(--font-chunky);
     font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
   }
 
-  .font-retro {
-    font-family: var(--font-retro);
-    font-weight: 400;
+  .font-heading {
+    font-family: var(--font-heading);
+    font-weight: 600;
     letter-spacing: -0.01em;
   }
 
-  /* Y2K Text Effects */
-  .text-chunky {
+  /* Clean Text Effects */
+  .text-display {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 700;
     letter-spacing: -0.02em;
-    text-transform: lowercase;
-  }
-
-  .text-bubble {
-    font-family: var(--font-bubble);
-    font-weight: 600;
-    letter-spacing: -0.015em;
-  }
-
-  .text-retro {
-    font-family: var(--font-retro);
-    font-weight: 400;
-    letter-spacing: 0.01em;
   }
 
   /* Glowing Text Effects */

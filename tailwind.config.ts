@@ -87,10 +87,7 @@ export default {
         serif: ["var(--font-serif)"],
         mono: ["var(--font-mono)"],
         display: ["var(--font-display)"],
-        cyber: ["var(--font-cyber)"],
-        bubble: ["var(--font-bubble)"],
-        chunky: ["var(--font-chunky)"],
-        retro: ["var(--font-retro)"],
+        heading: ["var(--font-heading)"],
       },
       backgroundImage: {
         'gradient-primary': 'var(--gradient-primary)',

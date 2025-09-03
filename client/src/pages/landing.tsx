@@ -20,8 +20,8 @@ export default function Landing() {
           <div className="flex items-center space-x-4 animate-bounce-in">
             <FitLogo size="xl" className="animate-float" />
             <div>
-              <h1 className="text-5xl font-display text-foreground gradient-text text-chunky">check</h1>
-              <p className="text-xs font-cyber text-muted-foreground tracking-wider">Y2K STYLE HUB</p>
+              <h1 className="text-5xl font-bold text-foreground tracking-tight">check</h1>
+              <p className="text-sm text-muted-foreground tracking-wide font-medium">STYLE COLLECTIVE</p>
             </div>
           </div>
         </header>
@@ -29,24 +29,24 @@ export default function Landing() {
         {/* Hero Section */}
         <main className="flex-1 px-6 flex flex-col justify-center items-center text-center relative z-10">
           <div className="mb-12 animate-bounce-in" style={{animationDelay: '0.2s'}}>
-            <h2 className="text-6xl font-display mb-6 text-foreground leading-tight text-chunky">
+            <h2 className="text-6xl font-bold mb-6 text-foreground leading-tight tracking-tight">
               build confidence in yourself and your{" "}
-              <span className="gradient-text text-glow-pink">outfit</span>
+              <span className="text-primary">outfit</span>
             </h2>
-            <p className="text-xl text-muted-foreground mb-8 max-w-lg leading-relaxed font-bubble">
-              share your daily fits, discover new styles, and spread positivity with friends in the ultimate Y2K fashion community
+            <p className="text-xl text-muted-foreground mb-8 max-w-lg leading-relaxed">
+              share your daily fits, discover new styles, and connect with like-minded fashion enthusiasts
             </p>
             
-            {/* Enhanced Taglines */}
+            {/* Clean Taglines */}
             <div className="space-y-4 mb-10">
               <div className="glass-card rounded-2xl px-6 py-3 inline-block">
-                <p className="text-xl text-primary text-bubble">
-                  ✨ "gatekeeping is so last year"
+                <p className="text-xl text-primary font-medium">
+                  "sharing is caring"
                 </p>
               </div>
               <div className="glass-card rounded-2xl px-6 py-3 inline-block">
-                <p className="text-xl text-secondary text-bubble">
-                  📸 "snap your style, share your vibe"
+                <p className="text-xl text-secondary font-medium">
+                  "your style, your story"
                 </p>
               </div>
             </div>
@@ -60,8 +60,8 @@ export default function Landing() {
                   <Heart className="w-6 h-6 text-white" />
                 </div>
                 <div className="text-left">
-                  <span className="text-lg text-bubble block">hype up your friends</span>
-                  <span className="text-sm text-muted-foreground font-bubble">show love with likes & comments</span>
+                  <span className="text-lg font-semibold block">hype up your friends</span>
+                  <span className="text-sm text-muted-foreground">show love with likes & comments</span>
                 </div>
               </CardContent>
             </Card>
@@ -72,8 +72,8 @@ export default function Landing() {
                   <Users className="w-6 h-6 text-white" />
                 </div>
                 <div className="text-left">
-                  <span className="text-lg text-bubble block">connect with style icons</span>
-                  <span className="text-sm text-muted-foreground font-bubble">follow fashion trendsetters</span>
+                  <span className="text-lg font-semibold block">connect with style icons</span>
+                  <span className="text-sm text-muted-foreground">follow fashion trendsetters</span>
                 </div>
               </CardContent>
             </Card>
@@ -84,8 +84,8 @@ export default function Landing() {
                   <Sparkles className="w-6 h-6 text-white" />
                 </div>
                 <div className="text-left">
-                  <span className="text-lg text-bubble block">discover your aesthetic</span>
-                  <span className="text-sm text-muted-foreground font-bubble">explore Y2K and modern styles</span>
+                  <span className="text-lg font-semibold block">discover your aesthetic</span>
+                  <span className="text-sm text-muted-foreground">explore trending and modern styles</span>
                 </div>
               </CardContent>
             </Card>
@@ -95,16 +95,16 @@ export default function Landing() {
           <div className="w-full max-w-sm animate-bounce-in" style={{animationDelay: '0.6s'}}>
             <Button 
               size="lg"
-              className="btn-primary w-full text-primary-foreground text-bubble py-6 text-xl rounded-2xl shadow-glow hover:shadow-glow transform transition-all duration-300 hover:scale-105"
+              className="btn-primary w-full text-primary-foreground py-6 text-xl rounded-2xl shadow-glow hover:shadow-glow transform transition-all duration-300 hover:scale-105 font-semibold"
               onClick={() => window.location.href = '/api/login'}
               data-testid="button-login"
             >
               <Camera className="w-6 h-6 mr-2" />
-              start your style journey ✨
+              start your style journey
             </Button>
             
             <div className="mt-6 space-y-2">
-              <p className="text-sm text-muted-foreground font-bubble">
+              <p className="text-sm text-muted-foreground">
                 join thousands of fashion lovers worldwide
               </p>
               <div className="flex justify-center items-center space-x-1">
@@ -121,7 +121,7 @@ export default function Landing() {
         <footer className="py-8 text-center relative z-10">
           <div className="glass-card inline-block px-6 py-3 rounded-2xl">
             <p className="text-sm text-muted-foreground font-medium">
-              Made with <span className="text-primary">💖</span> for Gen Z fashion lovers
+              Made with <span className="text-primary">love</span> for Gen Z fashion lovers
             </p>
             <p className="text-xs text-muted-foreground font-cyber mt-1">
               EST. 2025 • Y2K REVIVAL

@@ -40,7 +40,7 @@ export default function Home() {
         <div className="min-h-screen flex items-center justify-center">
           <div className="text-center animate-pulse-glow">
             <FitLogo size="lg" className="mx-auto mb-4" />
-            <p className="text-muted-foreground text-bubble">loading your style feed...</p>
+            <p className="text-muted-foreground">loading your style feed...</p>
             <div className="mt-4 flex justify-center space-x-1">
               <div className="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
               <div className="w-2 h-2 bg-secondary rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
@@ -60,8 +60,8 @@ export default function Home() {
           <div className="flex items-center space-x-3">
             <FitLogo size="sm" />
             <div>
-              <h1 className="text-white text-2xl text-chunky text-glow-pink">fit check</h1>
-              <p className="text-white/70 text-xs font-cyber tracking-wider">STYLE FEED</p>
+              <h1 className="text-white text-2xl font-bold tracking-tight">fit check</h1>
+              <p className="text-white/70 text-xs font-medium tracking-wider">STYLE FEED</p>
             </div>
           </div>
           <div className="flex items-center space-x-2">
@@ -102,26 +102,25 @@ export default function Home() {
           ) : Array.isArray(posts) && posts.length === 0 ? (
             <div className="text-center py-16">
               <FitLogo size="xl" className="mx-auto mb-6 animate-pulse-glow" />
-              <h3 className="text-3xl text-chunky mb-3 gradient-text">no fits yet!</h3>
-              <p className="text-muted-foreground text-lg mb-6 max-w-sm mx-auto leading-relaxed font-bubble">
+              <h3 className="text-3xl font-bold mb-3 tracking-tight">no fits yet!</h3>
+              <p className="text-muted-foreground text-lg mb-6 max-w-sm mx-auto leading-relaxed">
                 be the first to share your style and inspire the community
               </p>
               <Button 
-                className="btn-primary text-primary-foreground text-bubble px-8 py-3 text-lg rounded-2xl shadow-glow"
+                className="btn-primary text-primary-foreground font-semibold px-8 py-3 text-lg rounded-2xl shadow-glow"
                 data-testid="button-create-first-post"
               >
-                <span className="mr-2">📱</span>
-                share your first fit ✨
+                share your first fit
               </Button>
               <div className="mt-8 flex justify-center space-x-4">
                 <div className="glass-card px-4 py-2 rounded-xl">
-                  <p className="text-sm text-bubble text-primary">day fits</p>
+                  <p className="text-sm font-medium text-primary">day fits</p>
                 </div>
                 <div className="glass-card px-4 py-2 rounded-xl">
-                  <p className="text-sm text-bubble text-secondary">night looks</p>
+                  <p className="text-sm font-medium text-secondary">night looks</p>
                 </div>
                 <div className="glass-card px-4 py-2 rounded-xl">
-                  <p className="text-sm text-bubble text-accent">style inspo</p>
+                  <p className="text-sm font-medium text-accent">style inspo</p>
                 </div>
               </div>
             </div>
