@@ -1,87 +1,170 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: hsl(330, 30%, 97%);
-  --foreground: hsl(320, 20%, 15%);
-  --card: hsl(330, 50%, 95%);
-  --card-foreground: hsl(320, 20%, 15%);
-  --popover: hsl(330, 30%, 97%);
-  --popover-foreground: hsl(320, 20%, 15%);
-  --primary: hsl(340, 80%, 65%);
+  /* Y2K Baby Pink Theme */
+  --background: linear-gradient(135deg, hsl(330, 40%, 98%) 0%, hsl(340, 30%, 96%) 100%);
+  --background-solid: hsl(330, 40%, 98%);
+  --foreground: hsl(320, 30%, 12%);
+  
+  /* Card System with Glass Morphism */
+  --card: hsl(330, 60%, 96%);
+  --card-foreground: hsl(320, 30%, 12%);
+  --card-glass: rgba(255, 182, 193, 0.3);
+  --card-border: rgba(255, 105, 180, 0.2);
+  
+  /* Popover */
+  --popover: hsl(330, 60%, 96%);
+  --popover-foreground: hsl(320, 30%, 12%);
+  
+  /* Y2K Color Palette */
+  --primary: hsl(340, 100%, 70%); /* Bright baby pink */
+  --primary-hover: hsl(340, 100%, 65%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(190, 70%, 55%);
+  
+  --secondary: hsl(180, 100%, 75%); /* Cyber cyan */
+  --secondary-hover: hsl(180, 100%, 70%);
   --secondary-foreground: hsl(0, 0%, 100%);
-  --muted: hsl(320, 15%, 85%);
-  --muted-foreground: hsl(320, 10%, 45%);
-  --accent: hsl(120, 40%, 60%);
+  
+  --accent: hsl(270, 100%, 80%); /* Electric purple */
+  --accent-hover: hsl(270, 100%, 75%);
   --accent-foreground: hsl(0, 0%, 100%);
-  --destructive: hsl(0, 84%, 60%);
+  
+  --success: hsl(120, 100%, 75%); /* Neon green */
+  --success-foreground: hsl(120, 50%, 10%);
+  
+  --warning: hsl(60, 100%, 75%); /* Electric yellow */
+  --warning-foreground: hsl(60, 50%, 10%);
+  
+  --destructive: hsl(0, 100%, 70%); /* Hot pink red */
   --destructive-foreground: hsl(0, 0%, 100%);
-  --border: hsl(320, 20%, 80%);
-  --input: hsl(320, 20%, 90%);
-  --ring: hsl(340, 80%, 65%);
-  --chart-1: hsl(340, 80%, 65%);
-  --chart-2: hsl(190, 70%, 55%);
-  --chart-3: hsl(120, 40%, 60%);
-  --chart-4: hsl(42, 92%, 56%);
-  --chart-5: hsl(341, 75%, 51%);
-  --sidebar: hsl(330, 50%, 95%);
-  --sidebar-foreground: hsl(320, 20%, 15%);
-  --sidebar-primary: hsl(340, 80%, 65%);
+  
+  /* Muted Colors */
+  --muted: hsl(320, 20%, 88%);
+  --muted-foreground: hsl(320, 15%, 40%);
+  
+  /* Borders and Inputs */
+  --border: hsl(320, 30%, 85%);
+  --input: hsl(320, 30%, 92%);
+  --ring: hsl(340, 100%, 70%);
+  
+  /* Chart Colors */
+  --chart-1: hsl(340, 100%, 70%);
+  --chart-2: hsl(180, 100%, 75%);
+  --chart-3: hsl(270, 100%, 80%);
+  --chart-4: hsl(60, 100%, 75%);
+  --chart-5: hsl(120, 100%, 75%);
+  
+  /* Sidebar */
+  --sidebar: hsl(330, 60%, 96%);
+  --sidebar-foreground: hsl(320, 30%, 12%);
+  --sidebar-primary: hsl(340, 100%, 70%);
   --sidebar-primary-foreground: hsl(0, 0%, 100%);
-  --sidebar-accent: hsl(320, 15%, 85%);
-  --sidebar-accent-foreground: hsl(340, 80%, 65%);
-  --sidebar-border: hsl(320, 20%, 80%);
-  --sidebar-ring: hsl(340, 80%, 65%);
+  --sidebar-accent: hsl(320, 20%, 88%);
+  --sidebar-accent-foreground: hsl(340, 100%, 70%);
+  --sidebar-border: hsl(320, 30%, 85%);
+  --sidebar-ring: hsl(340, 100%, 70%);
+  
+  /* Typography */
   --font-sans: "Inter", system-ui, sans-serif;
   --font-serif: Georgia, serif;
-  --font-mono: Menlo, monospace;
+  --font-mono: "Orbitron", monospace;
   --font-display: "Space Grotesk", system-ui, sans-serif;
-  --radius: 12px;
-  --shadow-2xs: 0px 2px 0px 0px hsl(340, 80%, 65% / 0.00);
-  --shadow-xs: 0px 2px 0px 0px hsl(340, 80%, 65% / 0.00);
-  --shadow-sm: 0px 2px 0px 0px hsl(340, 80%, 65% / 0.00), 0px 1px 2px -1px hsl(340, 80%, 65% / 0.00);
-  --shadow: 0px 2px 0px 0px hsl(340, 80%, 65% / 0.00), 0px 1px 2px -1px hsl(340, 80%, 65% / 0.00);
-  --shadow-md: 0px 2px 0px 0px hsl(340, 80%, 65% / 0.00), 0px 2px 4px -1px hsl(340, 80%, 65% / 0.00);
-  --shadow-lg: 0px 2px 0px 0px hsl(340, 80%, 65% / 0.00), 0px 4px 6px -1px hsl(340, 80%, 65% / 0.00);
-  --shadow-xl: 0px 2px 0px 0px hsl(340, 80%, 65% / 0.00), 0px 8px 10px -1px hsl(340, 80%, 65% / 0.00);
-  --shadow-2xl: 0px 2px 0px 0px hsl(340, 80%, 65% / 0.00);
-  --tracking-normal: 0em;
-  --spacing: 0.25rem;
+  --font-cyber: "Orbitron", monospace;
+  
+  /* Y2K Design Elements */
+  --radius: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  
+  /* Enhanced Shadows with Color */
+  --shadow-pink: 0px 4px 20px rgba(255, 105, 180, 0.25);
+  --shadow-cyan: 0px 4px 20px rgba(0, 255, 255, 0.25);
+  --shadow-purple: 0px 4px 20px rgba(138, 43, 226, 0.25);
+  --shadow-glow: 0px 0px 30px rgba(255, 105, 180, 0.4);
+  
+  /* Glass Morphism */
+  --glass-background: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-backdrop: blur(10px);
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, hsl(340, 100%, 70%) 0%, hsl(320, 100%, 75%) 100%);
+  --gradient-secondary: linear-gradient(135deg, hsl(180, 100%, 75%) 0%, hsl(200, 100%, 80%) 100%);
+  --gradient-accent: linear-gradient(135deg, hsl(270, 100%, 80%) 0%, hsl(290, 100%, 85%) 100%);
+  --gradient-rainbow: linear-gradient(135deg, hsl(340, 100%, 70%) 0%, hsl(180, 100%, 75%) 25%, hsl(270, 100%, 80%) 50%, hsl(60, 100%, 75%) 75%, hsl(120, 100%, 75%) 100%);
+  
+  /* Animation Variables */
+  --animation-speed: 0.3s;
+  --bounce-timing: cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
 .dark {
-  --background: hsl(320, 20%, 8%);
-  --foreground: hsl(330, 30%, 92%);
-  --card: hsl(320, 20%, 12%);
-  --card-foreground: hsl(330, 30%, 92%);
-  --popover: hsl(320, 20%, 8%);
-  --popover-foreground: hsl(330, 30%, 92%);
-  --primary: hsl(340, 80%, 65%);
-  --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(190, 70%, 55%);
-  --secondary-foreground: hsl(0, 0%, 100%);
+  /* Y2K Cyber Night Theme */
+  --background: linear-gradient(135deg, hsl(320, 30%, 5%) 0%, hsl(240, 30%, 8%) 100%);
+  --background-solid: hsl(320, 30%, 5%);
+  --foreground: hsl(330, 60%, 95%);
+  
+  /* Dark Glass Morphism */
+  --card: hsl(320, 25%, 10%);
+  --card-foreground: hsl(330, 60%, 95%);
+  --card-glass: rgba(255, 0, 255, 0.1);
+  --card-border: rgba(0, 255, 255, 0.3);
+  
+  --popover: hsl(320, 25%, 10%);
+  --popover-foreground: hsl(330, 60%, 95%);
+  
+  /* Enhanced Y2K Dark Colors */
+  --primary: hsl(340, 100%, 75%); /* Brighter pink for dark mode */
+  --primary-hover: hsl(340, 100%, 80%);
+  --primary-foreground: hsl(320, 30%, 5%);
+  
+  --secondary: hsl(180, 100%, 80%); /* Brighter cyan */
+  --secondary-hover: hsl(180, 100%, 85%);
+  --secondary-foreground: hsl(320, 30%, 5%);
+  
+  --accent: hsl(270, 100%, 85%); /* Brighter purple */
+  --accent-hover: hsl(270, 100%, 90%);
+  --accent-foreground: hsl(320, 30%, 5%);
+  
+  --success: hsl(120, 100%, 80%); /* Brighter green */
+  --success-foreground: hsl(320, 30%, 5%);
+  
+  --warning: hsl(60, 100%, 80%); /* Brighter yellow */
+  --warning-foreground: hsl(320, 30%, 5%);
+  
+  --destructive: hsl(0, 100%, 75%); /* Brighter red */
+  --destructive-foreground: hsl(320, 30%, 5%);
+  
   --muted: hsl(320, 15%, 20%);
-  --muted-foreground: hsl(320, 10%, 65%);
-  --accent: hsl(120, 40%, 60%);
-  --accent-foreground: hsl(0, 0%, 100%);
-  --destructive: hsl(0, 84%, 60%);
-  --destructive-foreground: hsl(0, 0%, 100%);
-  --border: hsl(320, 20%, 25%);
-  --input: hsl(320, 20%, 15%);
-  --ring: hsl(340, 80%, 65%);
-  --sidebar: hsl(320, 20%, 12%);
-  --sidebar-foreground: hsl(330, 30%, 92%);
-  --sidebar-primary: hsl(340, 80%, 65%);
-  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --muted-foreground: hsl(320, 30%, 70%);
+  
+  --border: hsl(320, 30%, 25%);
+  --input: hsl(320, 25%, 15%);
+  --ring: hsl(340, 100%, 75%);
+  
+  /* Dark Sidebar */
+  --sidebar: hsl(320, 25%, 10%);
+  --sidebar-foreground: hsl(330, 60%, 95%);
+  --sidebar-primary: hsl(340, 100%, 75%);
+  --sidebar-primary-foreground: hsl(320, 30%, 5%);
   --sidebar-accent: hsl(320, 15%, 20%);
-  --sidebar-accent-foreground: hsl(340, 80%, 65%);
-  --sidebar-border: hsl(320, 20%, 25%);
-  --sidebar-ring: hsl(340, 80%, 65%);
+  --sidebar-accent-foreground: hsl(340, 100%, 75%);
+  --sidebar-border: hsl(320, 30%, 25%);
+  --sidebar-ring: hsl(340, 100%, 75%);
+  
+  /* Dark Mode Glass */
+  --glass-background: rgba(0, 0, 0, 0.3);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  
+  /* Dark Mode Gradients */
+  --gradient-primary: linear-gradient(135deg, hsl(340, 100%, 75%) 0%, hsl(320, 100%, 80%) 100%);
+  --gradient-secondary: linear-gradient(135deg, hsl(180, 100%, 80%) 0%, hsl(200, 100%, 85%) 100%);
+  --gradient-accent: linear-gradient(135deg, hsl(270, 100%, 85%) 0%, hsl(290, 100%, 90%) 100%);
+  --gradient-rainbow: linear-gradient(135deg, hsl(340, 100%, 75%) 0%, hsl(180, 100%, 80%) 25%, hsl(270, 100%, 85%) 50%, hsl(60, 100%, 80%) 75%, hsl(120, 100%, 80%) 100%);
 }
 
 @layer base {
@@ -96,18 +179,99 @@
 
 @layer components {
   .app-container {
-    @apply max-w-[430px] mx-auto min-h-screen bg-background;
+    @apply max-w-[430px] mx-auto min-h-screen relative;
+    background: var(--background);
+    background-attachment: fixed;
   }
 
+  /* Y2K Background Patterns */
+  .app-container::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 25% 25%, rgba(255, 105, 180, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 75% 25%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 25% 75%, rgba(50, 205, 50, 0.1) 0%, transparent 50%);
+    background-size: 400px 400px, 600px 600px, 800px 800px, 500px 500px;
+    background-position: 0 0, 100px 100px, 200px 200px, 300px 300px;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Glass Morphism Cards */
+  .glass-card {
+    background: var(--glass-background);
+    backdrop-filter: var(--glass-backdrop);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-pink);
+    transition: all var(--animation-speed) var(--bounce-timing);
+  }
+
+  .glass-card:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Enhanced Buttons */
+  .btn-primary {
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-pink);
+    transition: all var(--animation-speed) var(--bounce-timing);
+    border: none;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .btn-secondary {
+    background: var(--gradient-secondary);
+    box-shadow: var(--shadow-cyan);
+    transition: all var(--animation-speed) var(--bounce-timing);
+  }
+
+  .btn-accent {
+    background: var(--gradient-accent);
+    box-shadow: var(--shadow-purple);
+    transition: all var(--animation-speed) var(--bounce-timing);
+  }
+
+  /* Logo Styling */
+  .logo-container {
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-pink);
+    transition: all var(--animation-speed) var(--bounce-timing);
+  }
+
+  .logo-container:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Masonry Grid Enhanced */
   .masonry-grid {
     column-count: 2;
     column-gap: 1rem;
     break-inside: avoid;
+    padding: 1rem;
   }
 
   .masonry-item {
     break-inside: avoid;
     margin-bottom: 1rem;
+    transition: all var(--animation-speed) ease;
+  }
+
+  .masonry-item:hover {
+    transform: translateY(-4px);
   }
 
   @media (min-width: 768px) {
@@ -122,21 +286,154 @@
     }
   }
 
+  /* Enhanced Brand Tags */
   .brand-tag {
-    @apply bg-white/90 backdrop-blur-sm;
+    background: var(--glass-background);
+    backdrop-filter: var(--glass-backdrop);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 2px 8px rgba(255, 105, 180, 0.2);
+    transition: all var(--animation-speed) ease;
   }
 
+  .brand-tag:hover {
+    transform: translateY(-1px) scale(1.05);
+    box-shadow: var(--shadow-pink);
+  }
+
+  /* Time Badges Enhanced */
   .day-badge {
-    background: linear-gradient(135deg, #FFE082, #FFC107);
-    @apply text-amber-800;
+    background: linear-gradient(135deg, #FFE082 0%, #FFC107 50%, #FF8F00 100%);
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+    @apply text-amber-900 font-bold;
+    transition: all var(--animation-speed) ease;
   }
 
   .night-badge {
-    background: linear-gradient(135deg, #5C6BC0, #3F51B5);
-    @apply text-white;
+    background: linear-gradient(135deg, #5C6BC0 0%, #3F51B5 50%, #303F9F 100%);
+    box-shadow: 0 4px 15px rgba(63, 81, 181, 0.4);
+    @apply text-white font-bold;
+    transition: all var(--animation-speed) ease;
   }
 
+  .day-badge:hover, .night-badge:hover {
+    transform: translateY(-2px) scale(1.1);
+  }
+
+  /* Typography Classes */
   .font-display {
     font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .font-cyber {
+    font-family: var(--font-cyber);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Glowing Text Effects */
+  .text-glow-pink {
+    text-shadow: 0 0 10px rgba(255, 105, 180, 0.6);
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+  }
+
+  .text-glow-purple {
+    text-shadow: 0 0 10px rgba(138, 43, 226, 0.6);
+  }
+
+  /* Animated Gradients */
+  .gradient-text {
+    background: var(--gradient-rainbow);
+    background-size: 200% 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Header Enhancements */
+  .header-primary {
+    background: var(--gradient-primary);
+    box-shadow: 0 4px 20px rgba(255, 105, 180, 0.3);
+    backdrop-filter: blur(10px);
+  }
+
+  /* Input Enhancements */
+  .input-enhanced {
+    background: var(--glass-background);
+    backdrop-filter: var(--glass-backdrop);
+    border: 2px solid var(--glass-border);
+    transition: all var(--animation-speed) ease;
+  }
+
+  .input-enhanced:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(255, 105, 180, 0.2);
+    transform: scale(1.02);
+  }
+
+  /* Loading Animations */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulse-glow {
+    from {
+      box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+    }
+    to {
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.8);
+    }
+  }
+
+  /* Navigation Enhancement */
+  .nav-item {
+    transition: all var(--animation-speed) var(--bounce-timing);
+  }
+
+  .nav-item:hover {
+    transform: translateY(-3px) scale(1.1);
+  }
+
+  .nav-item.active {
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-pink);
+  }
+
+  /* Scroll Enhancements */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--muted);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--gradient-primary);
+    border-radius: 10px;
+    box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--gradient-accent);
   }
 }

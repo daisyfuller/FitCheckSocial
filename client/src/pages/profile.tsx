@@ -56,13 +56,16 @@ export default function Profile() {
   if (authLoading || !currentUser) {
     return (
       <div className="app-container">
-        <div className="min-h-screen bg-background">
-          <div className="flex items-center justify-center min-h-screen">
-            <div className="text-center">
-              <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-bold text-lg font-display">✓</span>
-              </div>
-              <p className="text-muted-foreground">Loading profile...</p>
+        <div className="min-h-screen flex items-center justify-center">
+          <div className="text-center animate-pulse-glow">
+            <div className="logo-container w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-4 shadow-glow">
+              <span className="text-white font-bold text-2xl font-display">✓</span>
+            </div>
+            <p className="text-muted-foreground font-display font-medium">Loading profile...</p>
+            <div className="mt-4 flex justify-center space-x-1">
+              <div className="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
+              <div className="w-2 h-2 bg-secondary rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+              <div className="w-2 h-2 bg-accent rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
             </div>
           </div>
         </div>
@@ -74,37 +77,40 @@ export default function Profile() {
 
   return (
     <div className="app-container">
-      {/* Header */}
-      <header className="bg-primary px-4 py-3 sticky top-0 z-50">
+      {/* Enhanced Header */}
+      <header className="header-primary px-4 py-4 sticky top-0 z-50 border-b border-white/20">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
             {!isOwnProfile && (
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-white/80 hover:text-white hover:bg-white/10 -ml-2"
+                className="nav-item text-white/80 hover:text-white hover:bg-white/20 rounded-xl p-2 -ml-2"
                 onClick={() => window.history.back()}
                 data-testid="button-back"
               >
                 <ArrowLeft className="w-5 h-5" />
               </Button>
             )}
-            <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
-              <span className="text-primary font-bold text-lg font-display">✓</span>
+            <div className="w-10 h-10 bg-white/90 backdrop-blur-sm rounded-xl flex items-center justify-center shadow-lg">
+              <span className="text-primary font-bold text-xl font-display">✓</span>
             </div>
-            <h1 className="text-white font-bold text-xl font-display">
-              {isOwnProfile ? "Your Profile" : "Profile"}
-            </h1>
+            <div>
+              <h1 className="text-white font-bold text-xl font-display text-glow-pink">
+                {isOwnProfile ? "Your Profile" : "Profile"}
+              </h1>
+              <p className="text-white/70 text-xs font-cyber tracking-wider">STYLE ARCHIVE</p>
+            </div>
           </div>
           {isOwnProfile && (
             <Button
               variant="ghost"
               size="sm"
-              className="text-white/80 hover:text-white hover:bg-white/10"
+              className="nav-item text-white/80 hover:text-white hover:bg-white/20 rounded-xl px-4 py-2"
               onClick={() => window.location.href = '/api/logout'}
               data-testid="button-logout"
             >
-              Logout
+              <span className="font-display font-medium">Logout</span>
             </Button>
           )}
         </div>

@@ -35,37 +35,45 @@ export default function Discover() {
 
   return (
     <div className="app-container">
-      {/* Header */}
-      <header className="bg-primary px-4 py-3 sticky top-0 z-50">
-        <div className="flex items-center space-x-2">
-          <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
-            <span className="text-primary font-bold text-lg font-display">✓</span>
+      {/* Enhanced Header */}
+      <header className="header-primary px-4 py-4 sticky top-0 z-50 border-b border-white/20">
+        <div className="flex items-center space-x-3">
+          <div className="w-10 h-10 bg-white/90 backdrop-blur-sm rounded-xl flex items-center justify-center shadow-lg">
+            <span className="text-primary font-bold text-xl font-display">✓</span>
           </div>
-          <h1 className="text-white font-bold text-xl font-display">Discover</h1>
+          <div>
+            <h1 className="text-white font-bold text-xl font-display text-glow-pink">Discover</h1>
+            <p className="text-white/70 text-xs font-cyber tracking-wider">STYLE EXPLORER</p>
+          </div>
         </div>
       </header>
 
       {/* Main Content */}
       <main className="pb-20">
-        {/* Search Section */}
-        <section className="p-4 bg-white border-b border-border">
+        {/* Enhanced Search Section */}
+        <section className="p-6 glass-card mx-4 mt-4 rounded-2xl border border-card-border">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
+            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
             <Input
               placeholder="Search styles, brands, users..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10"
+              className="input-enhanced pl-12 h-12 text-lg rounded-xl border-2"
               data-testid="input-search"
             />
           </div>
         </section>
 
-        {/* Trending Tags */}
-        <section className="p-4 bg-card border-b border-border">
-          <div className="flex items-center space-x-2 mb-3">
-            <TrendingUp className="w-5 h-5 text-primary" />
-            <h2 className="font-bold text-lg font-display">Trending Now</h2>
+        {/* Enhanced Trending Tags */}
+        <section className="p-6 glass-card mx-4 mt-4 rounded-2xl border border-card-border">
+          <div className="flex items-center space-x-3 mb-4">
+            <div className="w-8 h-8 bg-gradient-primary rounded-xl flex items-center justify-center">
+              <TrendingUp className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <h2 className="font-bold text-xl font-display">Trending Now</h2>
+              <p className="text-xs text-muted-foreground font-cyber">POPULAR HASHTAGS</p>
+            </div>
           </div>
           <div className="flex flex-wrap gap-2">
             {trendingTags.map((tag, index) => (
