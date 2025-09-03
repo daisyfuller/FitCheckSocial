@@ -10,10 +10,10 @@ export default function FitLogo({ className, size = "md" }: FitLogoProps) {
   const [imageError, setImageError] = useState(false);
   
   const sizes = {
-    sm: "w-8 h-8 text-lg",
-    md: "w-12 h-12 text-2xl", 
-    lg: "w-16 h-16 text-4xl",
-    xl: "w-20 h-20 text-5xl"
+    sm: "w-10 h-10 text-lg",
+    md: "w-14 h-14 text-2xl", 
+    lg: "w-20 h-20 text-4xl",
+    xl: "w-24 h-24 text-5xl"
   };
 
   if (imageError) {
