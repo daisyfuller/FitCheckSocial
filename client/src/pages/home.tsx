@@ -62,7 +62,7 @@ export default function Home() {
               src="/public-objects/fit-logo.png"
               alt="fit check logo"
               className="object-contain"
-              style={{width: '60px', height: '60px'}}
+              style={{width: '120px', height: '120px'}}
             />
             <div>
               <h1 className="text-white text-2xl font-bold tracking-tight">fit check</h1>
@@ -106,17 +106,10 @@ export default function Home() {
             </div>
           ) : Array.isArray(posts) && posts.length === 0 ? (
             <div className="text-center py-16">
-              <div className="mx-auto mb-6 animate-pulse-glow relative">
-                <img 
-                  src="/public-objects/fit-logo.png"
-                  alt="fit check logo"
-                  className="object-contain"
-                  style={{
-                    width: '60px', 
-                    height: '60px',
-                    mixBlendMode: 'multiply'
-                  }}
-                />
+              <div className="mx-auto mb-6 animate-pulse-glow w-16 h-16 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
+                <div className="text-4xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                  fc
+                </div>
               </div>
               <h3 className="text-3xl font-bold mb-3 tracking-tight">no fits yet!</h3>
               <p className="text-muted-foreground text-lg mb-6 max-w-sm mx-auto leading-relaxed">
