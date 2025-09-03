@@ -58,7 +58,11 @@ export default function Home() {
       <header className="header-primary px-4 py-4 sticky top-0 z-50 border-b border-white/20">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <FitLogo size="md" className="w-12 h-12" />
+            <img 
+              src="/public-objects/fit-logo.png"
+              alt="fit check logo"
+              className="w-12 h-12 object-contain"
+            />
             <div>
               <h1 className="text-white text-2xl font-bold tracking-tight">fit check</h1>
               <p className="text-white/70 text-xs font-medium tracking-wider">STYLE FEED</p>
@@ -101,11 +105,14 @@ export default function Home() {
             </div>
           ) : Array.isArray(posts) && posts.length === 0 ? (
             <div className="text-center py-16">
-              <img 
-                src="/public-objects/fit-logo.png"
-                alt="fit check logo"
-                className="w-12 h-12 mx-auto mb-6 animate-pulse-glow object-contain"
-              />
+              <div className="w-12 h-12 mx-auto mb-6 animate-pulse-glow bg-white/10 backdrop-blur-sm rounded-2xl flex items-center justify-center">
+                <img 
+                  src="/public-objects/fit-logo.png"
+                  alt="fit check logo"
+                  className="w-10 h-10 object-contain"
+                  style={{filter: 'drop-shadow(0 0 10px rgba(255,255,255,0.3))'}}
+                />
+              </div>
               <h3 className="text-3xl font-bold mb-3 tracking-tight">no fits yet!</h3>
               <p className="text-muted-foreground text-lg mb-6 max-w-sm mx-auto leading-relaxed">
                 be the first to share your style and inspire the community
