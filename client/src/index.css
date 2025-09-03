@@ -5,10 +5,10 @@
 @tailwind utilities;
 
 :root {
-  /* Clean Blue Theme */
-  --background: linear-gradient(135deg, hsl(220, 25%, 98%) 0%, hsl(210, 20%, 96%) 100%);
-  --background-solid: hsl(220, 25%, 98%);
-  --foreground: hsl(220, 30%, 12%);
+  /* Clean Soft Theme */
+  --background: linear-gradient(135deg, hsl(0, 0%, 99%) 0%, hsl(220, 15%, 97%) 25%, hsl(340, 10%, 98%) 75%, hsl(0, 0%, 99%) 100%);
+  --background-solid: hsl(0, 0%, 99%);
+  --foreground: hsl(220, 25%, 15%);
   
   /* Card System with Glass Morphism */
   --card: hsl(240, 30%, 96%);
@@ -20,17 +20,17 @@
   --popover: hsl(240, 30%, 96%);
   --popover-foreground: hsl(240, 30%, 12%);
   
-  /* Clean Color Palette - Blue Focused */
-  --primary: hsl(210, 75%, 65%); /* Modern blue */
-  --primary-hover: hsl(210, 80%, 60%);
+  /* Clean Color Palette - Soft Multi-Color */
+  --primary: hsl(220, 50%, 70%); /* Soft blue */
+  --primary-hover: hsl(220, 55%, 65%);
   --primary-foreground: hsl(0, 0%, 100%);
   
-  --secondary: hsl(195, 85%, 68%); /* Bright cyan blue */
-  --secondary-hover: hsl(195, 90%, 63%);
+  --secondary: hsl(340, 45%, 75%); /* Gentle pink */
+  --secondary-hover: hsl(340, 50%, 70%);
   --secondary-foreground: hsl(0, 0%, 100%);
   
-  --accent: hsl(230, 70%, 70%); /* Deep blue */
-  --accent-hover: hsl(230, 75%, 65%);
+  --accent: hsl(150, 40%, 70%); /* Soft green */
+  --accent-hover: hsl(150, 45%, 65%);
   --accent-foreground: hsl(0, 0%, 100%);
   
   --success: hsl(120, 100%, 75%); /* Neon green */
@@ -52,11 +52,11 @@
   --ring: hsl(250, 80%, 70%);
   
   /* Chart Colors */
-  --chart-1: hsl(210, 80%, 70%);
-  --chart-2: hsl(195, 85%, 68%);
-  --chart-3: hsl(230, 70%, 70%);
-  --chart-4: hsl(60, 80%, 70%);
-  --chart-5: hsl(120, 80%, 70%);
+  --chart-1: hsl(220, 50%, 70%);
+  --chart-2: hsl(340, 45%, 75%);
+  --chart-3: hsl(150, 40%, 70%);
+  --chart-4: hsl(60, 50%, 75%);
+  --chart-5: hsl(280, 35%, 75%);
   
   /* Sidebar */
   --sidebar: hsl(240, 30%, 96%);
@@ -81,21 +81,21 @@
   --radius-xl: 24px;
   
   /* Enhanced Shadows with Color */
-  --shadow-primary: 0px 4px 20px rgba(100, 120, 255, 0.25);
-  --shadow-cyan: 0px 4px 20px rgba(0, 180, 255, 0.25);
-  --shadow-purple: 0px 4px 20px rgba(140, 100, 255, 0.25);
-  --shadow-glow: 0px 0px 30px rgba(100, 120, 255, 0.4);
+  --shadow-primary: 0px 4px 20px rgba(120, 140, 200, 0.2);
+  --shadow-pink: 0px 4px 20px rgba(220, 150, 180, 0.2);
+  --shadow-green: 0px 4px 20px rgba(150, 200, 180, 0.2);
+  --shadow-glow: 0px 0px 30px rgba(180, 170, 200, 0.3);
   
   /* Glass Morphism */
   --glass-background: rgba(255, 255, 255, 0.15);
   --glass-border: rgba(255, 255, 255, 0.2);
   --glass-backdrop: blur(10px);
   
-  /* Gradients - Blue Focused */
-  --gradient-primary: linear-gradient(135deg, hsl(210, 75%, 65%) 0%, hsl(220, 80%, 70%) 100%);
-  --gradient-secondary: linear-gradient(135deg, hsl(195, 85%, 68%) 0%, hsl(205, 90%, 73%) 100%);
-  --gradient-accent: linear-gradient(135deg, hsl(230, 70%, 70%) 0%, hsl(240, 75%, 75%) 100%);
-  --gradient-rainbow: linear-gradient(135deg, hsl(210, 75%, 65%) 0%, hsl(195, 85%, 68%) 25%, hsl(230, 70%, 70%) 50%, hsl(60, 80%, 70%) 75%, hsl(120, 80%, 70%) 100%);
+  /* Gradients - Soft Multi-Color */
+  --gradient-primary: linear-gradient(135deg, hsl(220, 50%, 70%) 0%, hsl(200, 45%, 75%) 50%, hsl(180, 40%, 80%) 100%);
+  --gradient-secondary: linear-gradient(135deg, hsl(340, 45%, 75%) 0%, hsl(320, 40%, 80%) 50%, hsl(300, 35%, 85%) 100%);
+  --gradient-accent: linear-gradient(135deg, hsl(150, 40%, 70%) 0%, hsl(170, 45%, 75%) 50%, hsl(190, 50%, 80%) 100%);
+  --gradient-rainbow: linear-gradient(135deg, hsl(340, 45%, 75%) 0%, hsl(220, 50%, 70%) 33%, hsl(150, 40%, 70%) 66%, hsl(340, 45%, 75%) 100%);
   
   /* Animation Variables */
   --animation-speed: 0.3s;
@@ -117,18 +117,18 @@
   --popover: hsl(320, 25%, 10%);
   --popover-foreground: hsl(330, 60%, 95%);
   
-  /* Enhanced Dark Colors - Blue Focused */
-  --primary: hsl(210, 80%, 75%); /* Brighter blue for dark */
-  --primary-hover: hsl(210, 85%, 80%);
-  --primary-foreground: hsl(210, 30%, 5%);
+  /* Enhanced Dark Colors - Soft Multi-Color */
+  --primary: hsl(220, 60%, 75%); /* Brighter soft blue */
+  --primary-hover: hsl(220, 65%, 80%);
+  --primary-foreground: hsl(220, 30%, 5%);
   
-  --secondary: hsl(195, 90%, 78%); /* Brighter cyan blue */
-  --secondary-hover: hsl(195, 95%, 83%);
-  --secondary-foreground: hsl(195, 30%, 5%);
+  --secondary: hsl(340, 55%, 78%); /* Brighter gentle pink */
+  --secondary-hover: hsl(340, 60%, 83%);
+  --secondary-foreground: hsl(340, 30%, 5%);
   
-  --accent: hsl(230, 80%, 80%); /* Brighter deep blue */
-  --accent-hover: hsl(230, 85%, 85%);
-  --accent-foreground: hsl(230, 30%, 5%);
+  --accent: hsl(150, 50%, 75%); /* Brighter soft green */
+  --accent-hover: hsl(150, 55%, 80%);
+  --accent-foreground: hsl(150, 30%, 5%);
   
   --success: hsl(120, 100%, 80%); /* Brighter green */
   --success-foreground: hsl(320, 30%, 5%);
@@ -160,11 +160,11 @@
   --glass-background: rgba(0, 0, 0, 0.3);
   --glass-border: rgba(255, 255, 255, 0.1);
   
-  /* Dark Mode Gradients - Blue Focused */
-  --gradient-primary: linear-gradient(135deg, hsl(210, 80%, 75%) 0%, hsl(220, 85%, 80%) 100%);
-  --gradient-secondary: linear-gradient(135deg, hsl(195, 90%, 78%) 0%, hsl(205, 95%, 83%) 100%);
-  --gradient-accent: linear-gradient(135deg, hsl(230, 80%, 80%) 0%, hsl(240, 85%, 85%) 100%);
-  --gradient-rainbow: linear-gradient(135deg, hsl(210, 80%, 75%) 0%, hsl(195, 90%, 78%) 25%, hsl(230, 80%, 80%) 50%, hsl(60, 90%, 75%) 75%, hsl(120, 90%, 75%) 100%);
+  /* Dark Mode Gradients - Soft Multi-Color */
+  --gradient-primary: linear-gradient(135deg, hsl(220, 60%, 75%) 0%, hsl(200, 55%, 80%) 50%, hsl(180, 50%, 85%) 100%);
+  --gradient-secondary: linear-gradient(135deg, hsl(340, 55%, 78%) 0%, hsl(320, 50%, 83%) 50%, hsl(300, 45%, 88%) 100%);
+  --gradient-accent: linear-gradient(135deg, hsl(150, 50%, 75%) 0%, hsl(170, 55%, 80%) 50%, hsl(190, 60%, 85%) 100%);
+  --gradient-rainbow: linear-gradient(135deg, hsl(340, 55%, 78%) 0%, hsl(220, 60%, 75%) 33%, hsl(150, 50%, 75%) 66%, hsl(340, 55%, 78%) 100%);
 }
 
 @layer base {
@@ -193,10 +193,10 @@
     right: 0;
     bottom: 0;
     background-image: 
-      radial-gradient(circle at 25% 25%, rgba(100, 120, 255, 0.1) 0%, transparent 50%),
-      radial-gradient(circle at 75% 75%, rgba(0, 180, 255, 0.1) 0%, transparent 50%),
-      radial-gradient(circle at 75% 25%, rgba(140, 100, 255, 0.1) 0%, transparent 50%),
-      radial-gradient(circle at 25% 75%, rgba(80, 200, 120, 0.1) 0%, transparent 50%);
+      radial-gradient(circle at 25% 25%, rgba(120, 140, 200, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(220, 150, 180, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 75% 25%, rgba(150, 200, 180, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 25% 75%, rgba(180, 170, 200, 0.08) 0%, transparent 50%);
     background-size: 400px 400px, 600px 600px, 800px 800px, 500px 500px;
     background-position: 0 0, 100px 100px, 200px 200px, 300px 300px;
     pointer-events: none;
@@ -208,7 +208,7 @@
     background: var(--glass-background);
     backdrop-filter: var(--glass-backdrop);
     border: 1px solid var(--glass-border);
-    box-shadow: var(--shadow-primary);
+    box-shadow: var(--shadow-glow);
     transition: all var(--animation-speed) var(--bounce-timing);
   }
 
@@ -220,7 +220,7 @@
   /* Enhanced Buttons */
   .btn-primary {
     background: var(--gradient-primary);
-    box-shadow: var(--shadow-primary);
+    box-shadow: var(--shadow-glow);
     transition: all var(--animation-speed) var(--bounce-timing);
     border: none;
     font-weight: 700;
@@ -247,7 +247,7 @@
   /* Logo Styling */
   .logo-container {
     background: var(--gradient-primary);
-    box-shadow: var(--shadow-primary);
+    box-shadow: var(--shadow-glow);
     transition: all var(--animation-speed) var(--bounce-timing);
   }
 
@@ -297,7 +297,7 @@
 
   .brand-tag:hover {
     transform: translateY(-1px) scale(1.05);
-    box-shadow: var(--shadow-primary);
+    box-shadow: var(--shadow-glow);
   }
 
   /* Time Badges Enhanced */
@@ -420,7 +420,7 @@
 
   .nav-item.active {
     background: var(--gradient-primary);
-    box-shadow: var(--shadow-primary);
+    box-shadow: var(--shadow-glow);
   }
 
   /* Scroll Enhancements */
