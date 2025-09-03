@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Check, Heart, Users, Sparkles, Star, Camera } from "lucide-react";
+import { Heart, Users, Sparkles, Star, Camera } from "lucide-react";
+import FitLogo from "@/components/fit-logo";
 
 export default function Landing() {
   return (
@@ -16,12 +17,10 @@ export default function Landing() {
 
         {/* Header */}
         <header className="flex items-center justify-center py-8 relative z-10">
-          <div className="flex items-center space-x-3 animate-bounce-in">
-            <div className="logo-container w-16 h-16 rounded-3xl flex items-center justify-center shadow-glow">
-              <Check className="text-white w-8 h-8 font-bold" />
-            </div>
+          <div className="flex items-center space-x-4 animate-bounce-in">
+            <FitLogo size="xl" className="animate-float" />
             <div>
-              <h1 className="text-5xl font-display text-foreground gradient-text text-chunky">fit check</h1>
+              <h1 className="text-5xl font-display text-foreground gradient-text text-chunky">check</h1>
               <p className="text-xs font-cyber text-muted-foreground tracking-wider">Y2K STYLE HUB</p>
             </div>
           </div>

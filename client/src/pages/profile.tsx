@@ -10,6 +10,7 @@ import OutfitPost from "@/components/outfit-post";
 import BottomNavigation from "@/components/bottom-navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
+import FitLogo from "@/components/fit-logo";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Profile() {
@@ -58,9 +59,7 @@ export default function Profile() {
       <div className="app-container">
         <div className="min-h-screen flex items-center justify-center">
           <div className="text-center animate-pulse-glow">
-            <div className="logo-container w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-4 shadow-glow">
-              <span className="text-white font-bold text-2xl font-display">✓</span>
-            </div>
+            <FitLogo size="lg" className="mx-auto mb-4" />
             <p className="text-muted-foreground text-bubble">loading profile...</p>
             <div className="mt-4 flex justify-center space-x-1">
               <div className="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
@@ -92,9 +91,7 @@ export default function Profile() {
                 <ArrowLeft className="w-5 h-5" />
               </Button>
             )}
-            <div className="w-10 h-10 bg-white/90 backdrop-blur-sm rounded-xl flex items-center justify-center shadow-lg">
-              <span className="text-primary font-bold text-xl font-display">✓</span>
-            </div>
+            <FitLogo size="sm" />
             <div>
               <h1 className="text-white text-2xl text-chunky text-glow-pink">
                 {isOwnProfile ? "your profile" : "profile"}

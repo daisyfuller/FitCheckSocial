@@ -5,6 +5,7 @@ import { useToast } from "@/hooks/use-toast";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { Button } from "@/components/ui/button";
 import { Bell, Send } from "lucide-react";
+import FitLogo from "@/components/fit-logo";
 import MasonryGrid from "@/components/ui/masonry-grid";
 import OutfitPost from "@/components/outfit-post";
 import BottomNavigation from "@/components/bottom-navigation";
@@ -38,9 +39,7 @@ export default function Home() {
       <div className="app-container">
         <div className="min-h-screen flex items-center justify-center">
           <div className="text-center animate-pulse-glow">
-            <div className="logo-container w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-4 shadow-glow">
-              <span className="text-white font-bold text-2xl font-display">✓</span>
-            </div>
+            <FitLogo size="lg" className="mx-auto mb-4" />
             <p className="text-muted-foreground text-bubble">loading your style feed...</p>
             <div className="mt-4 flex justify-center space-x-1">
               <div className="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
@@ -59,9 +58,7 @@ export default function Home() {
       <header className="header-primary px-4 py-4 sticky top-0 z-50 border-b border-white/20">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-white/90 backdrop-blur-sm rounded-xl flex items-center justify-center shadow-lg">
-              <span className="text-primary font-bold text-xl font-display">✓</span>
-            </div>
+            <FitLogo size="sm" />
             <div>
               <h1 className="text-white text-2xl text-chunky text-glow-pink">fit check</h1>
               <p className="text-white/70 text-xs font-cyber tracking-wider">STYLE FEED</p>
@@ -104,9 +101,7 @@ export default function Home() {
             </div>
           ) : Array.isArray(posts) && posts.length === 0 ? (
             <div className="text-center py-16">
-              <div className="glass-card w-24 h-24 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-glow animate-pulse-glow">
-                <span className="text-4xl">📸</span>
-              </div>
+              <FitLogo size="xl" className="mx-auto mb-6 animate-pulse-glow" />
               <h3 className="text-3xl text-chunky mb-3 gradient-text">no fits yet!</h3>
               <p className="text-muted-foreground text-lg mb-6 max-w-sm mx-auto leading-relaxed font-bubble">
                 be the first to share your style and inspire the community
