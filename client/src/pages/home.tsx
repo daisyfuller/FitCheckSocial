@@ -58,7 +58,7 @@ export default function Home() {
       <header className="header-primary px-4 py-4 sticky top-0 z-50 border-b border-white/20">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <FitLogo size="sm" className="w-8 h-8" />
+            <FitLogo size="md" className="w-12 h-12" />
             <div>
               <h1 className="text-white text-2xl font-bold tracking-tight">fit check</h1>
               <p className="text-white/70 text-xs font-medium tracking-wider">STYLE FEED</p>
