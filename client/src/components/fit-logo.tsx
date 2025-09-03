@@ -59,7 +59,7 @@ export default function FitLogo({ className, size = "md" }: FitLogoProps) {
       className
     )}>
       <img 
-        src="/public-objects/untitled%20design-3.png"
+        src="/public-objects/fit-logo.png"
         alt="fit check logo"
         className="w-full h-full object-contain"
         onError={() => {
