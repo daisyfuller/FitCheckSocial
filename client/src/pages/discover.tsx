@@ -42,7 +42,7 @@ export default function Discover() {
             <span className="text-primary font-bold text-xl font-display">✓</span>
           </div>
           <div>
-            <h1 className="text-white font-bold text-xl font-display text-glow-pink">Discover</h1>
+            <h1 className="text-white text-2xl text-chunky text-glow-pink">discover</h1>
             <p className="text-white/70 text-xs font-cyber tracking-wider">STYLE EXPLORER</p>
           </div>
         </div>
@@ -71,7 +71,7 @@ export default function Discover() {
               <TrendingUp className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h2 className="font-bold text-xl font-display">Trending Now</h2>
+              <h2 className="text-xl text-chunky">trending now</h2>
               <p className="text-xs text-muted-foreground font-cyber">POPULAR HASHTAGS</p>
             </div>
           </div>

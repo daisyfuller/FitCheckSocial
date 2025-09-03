@@ -41,7 +41,7 @@ export default function Home() {
             <div className="logo-container w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-4 shadow-glow">
               <span className="text-white font-bold text-2xl font-display">✓</span>
             </div>
-            <p className="text-muted-foreground font-display font-medium">Loading your style feed...</p>
+            <p className="text-muted-foreground text-bubble">loading your style feed...</p>
             <div className="mt-4 flex justify-center space-x-1">
               <div className="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
               <div className="w-2 h-2 bg-secondary rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
@@ -63,7 +63,7 @@ export default function Home() {
               <span className="text-primary font-bold text-xl font-display">✓</span>
             </div>
             <div>
-              <h1 className="text-white font-bold text-xl font-display text-glow-pink">fit check</h1>
+              <h1 className="text-white text-2xl text-chunky text-glow-pink">fit check</h1>
               <p className="text-white/70 text-xs font-cyber tracking-wider">STYLE FEED</p>
             </div>
           </div>
@@ -107,26 +107,26 @@ export default function Home() {
               <div className="glass-card w-24 h-24 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-glow animate-pulse-glow">
                 <span className="text-4xl">📸</span>
               </div>
-              <h3 className="font-bold text-2xl font-display mb-3 gradient-text">No fits yet!</h3>
-              <p className="text-muted-foreground text-lg mb-6 max-w-sm mx-auto leading-relaxed">
-                Be the first to share your style and inspire the community
+              <h3 className="text-3xl text-chunky mb-3 gradient-text">no fits yet!</h3>
+              <p className="text-muted-foreground text-lg mb-6 max-w-sm mx-auto leading-relaxed font-bubble">
+                be the first to share your style and inspire the community
               </p>
               <Button 
-                className="btn-primary text-primary-foreground font-display px-8 py-3 text-lg rounded-2xl shadow-glow"
+                className="btn-primary text-primary-foreground text-bubble px-8 py-3 text-lg rounded-2xl shadow-glow"
                 data-testid="button-create-first-post"
               >
                 <span className="mr-2">📱</span>
-                Share Your First Fit ✨
+                share your first fit ✨
               </Button>
               <div className="mt-8 flex justify-center space-x-4">
                 <div className="glass-card px-4 py-2 rounded-xl">
-                  <p className="text-sm font-medium text-primary">Day fits</p>
+                  <p className="text-sm text-bubble text-primary">day fits</p>
                 </div>
                 <div className="glass-card px-4 py-2 rounded-xl">
-                  <p className="text-sm font-medium text-secondary">Night looks</p>
+                  <p className="text-sm text-bubble text-secondary">night looks</p>
                 </div>
                 <div className="glass-card px-4 py-2 rounded-xl">
-                  <p className="text-sm font-medium text-accent">Style inspo</p>
+                  <p className="text-sm text-bubble text-accent">style inspo</p>
                 </div>
               </div>
             </div>

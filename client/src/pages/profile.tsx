@@ -61,7 +61,7 @@ export default function Profile() {
             <div className="logo-container w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-4 shadow-glow">
               <span className="text-white font-bold text-2xl font-display">✓</span>
             </div>
-            <p className="text-muted-foreground font-display font-medium">Loading profile...</p>
+            <p className="text-muted-foreground text-bubble">loading profile...</p>
             <div className="mt-4 flex justify-center space-x-1">
               <div className="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
               <div className="w-2 h-2 bg-secondary rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
@@ -96,8 +96,8 @@ export default function Profile() {
               <span className="text-primary font-bold text-xl font-display">✓</span>
             </div>
             <div>
-              <h1 className="text-white font-bold text-xl font-display text-glow-pink">
-                {isOwnProfile ? "Your Profile" : "Profile"}
+              <h1 className="text-white text-2xl text-chunky text-glow-pink">
+                {isOwnProfile ? "your profile" : "profile"}
               </h1>
               <p className="text-white/70 text-xs font-cyber tracking-wider">STYLE ARCHIVE</p>
             </div>
@@ -110,7 +110,7 @@ export default function Profile() {
               onClick={() => window.location.href = '/api/logout'}
               data-testid="button-logout"
             >
-              <span className="font-display font-medium">Logout</span>
+              <span className="text-bubble">logout</span>
             </Button>
           )}
         </div>
