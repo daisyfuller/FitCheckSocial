@@ -145,7 +145,7 @@ export default function UserProfileSection({ user, stats, isOwnProfile }: UserPr
         {isOwnProfile ? (
           <>
             <Button 
-              className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold font-display"
+              className="flex-1 bg-[#FCACD7] hover:bg-[#FCACD7]/90 text-white font-semibold font-display"
               data-testid="button-edit-profile"
             >
               <Edit className="w-4 h-4 mr-2" />
