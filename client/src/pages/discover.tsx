@@ -38,7 +38,7 @@ export default function Discover() {
       {/* Enhanced Header */}
       <header className="header-primary px-4 py-4 sticky top-0 z-50 border-b border-white/20">
         <div className="flex items-center space-x-2">
-          <img src="/fit.png" alt="Fit Logo" className="w-15 h-15" />
+          <img src="/fit.png" alt="Fit Logo" className="w-[35px] h-[35px]" />
           <h1 className="text-white text-2xl text-chunky">
             fit<span className="text-[hsl(var(--baby-pink))]">check</span>
           </h1>
