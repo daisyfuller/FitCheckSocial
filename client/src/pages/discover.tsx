@@ -10,11 +10,21 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Discover() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedPalette, setSelectedPalette] = useState<string | null>(null);
 
   const { data: posts, isLoading: postsLoading } = useQuery({
-    queryKey: ["/api/posts/feed"],
+    queryKey: ["/api/posts/feed", selectedPalette],
     retry: false,
   });
+
+  // Filter posts by selected color palette
+  const filteredPosts = posts?.filter((post: any) => {
+    if (!selectedPalette) return true;
+    // Simulate color palette matching - in a real app this would be based on image analysis
+    const postPalette = post.id % 4; // Mock palette assignment
+    const paletteIndex = colorPalettes.findIndex(p => p.name === selectedPalette);
+    return postPalette === paletteIndex;
+  }) || [];
 
   // Trending hashtags for Y2K aesthetic
   const trendingTags = [
@@ -97,7 +107,10 @@ export default function Discover() {
             {colorPalettes.map((palette, index) => (
               <div
                 key={index}
-                className="bg-muted/30 rounded-lg p-3 cursor-pointer hover:bg-muted/50 transition-colors"
+                className={`bg-muted/30 rounded-lg p-3 cursor-pointer hover:bg-muted/50 transition-colors ${
+                  selectedPalette === palette.name ? 'ring-2 ring-primary bg-primary/10' : ''
+                }`}
+                onClick={() => setSelectedPalette(selectedPalette === palette.name ? null : palette.name)}
                 data-testid={`palette-${index}`}
               >
                 <h3 className="font-semibold text-sm mb-2 text-chunky">{palette.name}</h3>
@@ -117,9 +130,23 @@ export default function Discover() {
 
         {/* Discover Feed */}
         <section className="p-4">
-          <div className="flex items-center space-x-2 mb-4">
-            <Heart className="w-5 h-5 text-[hsl(var(--navy-blue))]" />
-            <h2 className="font-bold text-lg text-chunky">For You</h2>
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center space-x-2">
+              <Heart className="w-5 h-5 text-[hsl(var(--navy-blue))]" />
+              <h2 className="font-bold text-lg text-chunky">
+                {selectedPalette ? `${selectedPalette} Fits` : 'For You'}
+              </h2>
+            </div>
+            {selectedPalette && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setSelectedPalette(null)}
+                className="text-muted-foreground hover:text-foreground"
+              >
+                Clear Filter
+              </Button>
+            )}
           </div>
           
           {postsLoading ? (
@@ -132,7 +159,7 @@ export default function Discover() {
                 </div>
               ))}
             </div>
-          ) : posts?.length === 0 ? (
+          ) : filteredPosts?.length === 0 ? (
             <div className="text-center py-12">
               <div className="w-16 h-16 bg-[#FCACD7] rounded-full flex items-center justify-center mx-auto mb-4">
                 <Search className="w-8 h-8 text-muted-foreground" />
@@ -144,7 +171,7 @@ export default function Discover() {
             </div>
           ) : (
             <MasonryGrid>
-              {posts?.map((post: any) => (
+              {filteredPosts?.map((post: any) => (
                 <OutfitPost key={post.id} post={post} />
               ))}
             </MasonryGrid>
