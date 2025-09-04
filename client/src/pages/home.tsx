@@ -150,11 +150,11 @@ export default function Home() {
             </div>
           ) : Array.isArray(posts) && posts.length === 0 ? (
             <div className="text-center pt-1 pb-4">
-              <div className="mx-auto -mb-12 flex flex-col items-center justify-center">
+              <div className="mx-auto -mb-10 flex flex-col items-center justify-center">
                 <img src="/fit.png" alt="Fit Logo" className="w-[480px] h-[480px]" />
               </div>
-              <h3 className="text-2xl font-bold mb-3 tracking-tight text-chunky">no fits yet!</h3>
-              <p className="text-muted-foreground mb-6 max-w-sm mx-auto">
+              <h3 className="text-2xl font-bold mb-4 tracking-tight text-chunky">no fits yet!</h3>
+              <p className="text-muted-foreground mb-8 max-w-sm mx-auto leading-relaxed">
                 be the first to share your style and inspire the community
               </p>
               <ObjectUploader
