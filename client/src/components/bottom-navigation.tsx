@@ -30,7 +30,7 @@ export default function BottomNavigation({ currentPage }: BottomNavigationProps)
 
   return (
     <>
-      <nav className="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-white border-t border-border z-40">
+      <nav className="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto border-t border-border z-40" style={{backgroundColor: '#FFFEF8'}}>
         <div className="flex justify-around py-2">
           <Button
             variant="ghost"
