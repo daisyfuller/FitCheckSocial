@@ -29,13 +29,13 @@ export default function Landing() {
             </p>
             
             <div className="space-y-4 mb-10">
-              <div className="bg-muted rounded-xl px-6 py-3 inline-block">
-                <p className="text-lg font-medium">
+              <div className="bg-[hsl(var(--baby-pink))] rounded-xl px-6 py-3 inline-block">
+                <p className="text-lg font-medium text-[hsl(var(--navy-blue))]">
                   "sharing is caring"
                 </p>
               </div>
-              <div className="bg-muted rounded-xl px-6 py-3 inline-block">
-                <p className="text-lg font-medium">
+              <div className="bg-[hsl(var(--navy-blue))] rounded-xl px-6 py-3 inline-block">
+                <p className="text-lg font-medium text-white">
                   "your style, your story"
                 </p>
               </div>
@@ -46,8 +46,8 @@ export default function Landing() {
           <div className="grid gap-6 mb-12 w-full max-w-md">
             <Card className="rounded-xl">
               <CardContent className="flex items-center space-x-4 p-6">
-                <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
-                  <Heart className="w-6 h-6 text-white" />
+                <div className="w-12 h-12 bg-[hsl(var(--baby-pink))] rounded-xl flex items-center justify-center">
+                  <Heart className="w-6 h-6 text-[hsl(var(--navy-blue))]" />
                 </div>
                 <div className="text-left">
                   <span className="text-lg font-semibold block">hype up your friends</span>
@@ -58,7 +58,7 @@ export default function Landing() {
             
             <Card className="rounded-xl">
               <CardContent className="flex items-center space-x-4 p-6">
-                <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
+                <div className="w-12 h-12 bg-[hsl(var(--navy-blue))] rounded-xl flex items-center justify-center">
                   <Users className="w-6 h-6 text-white" />
                 </div>
                 <div className="text-left">
@@ -70,8 +70,8 @@ export default function Landing() {
             
             <Card className="rounded-xl">
               <CardContent className="flex items-center space-x-4 p-6">
-                <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
-                  <Sparkles className="w-6 h-6 text-white" />
+                <div className="w-12 h-12 bg-[hsl(var(--baby-pink))] rounded-xl flex items-center justify-center">
+                  <Sparkles className="w-6 h-6 text-[hsl(var(--navy-blue))]" />
                 </div>
                 <div className="text-left">
                   <span className="text-lg font-semibold block">discover your aesthetic</span>
@@ -98,8 +98,11 @@ export default function Landing() {
                 join thousands of fashion lovers worldwide
               </p>
               <div className="flex justify-center items-center space-x-1">
-                {[1,2,3,4,5].map((star) => (
-                  <Star key={star} className="w-4 h-4 text-warning fill-current" />
+                {[1,2,3].map((star) => (
+                  <Star key={star} className="w-4 h-4 text-[hsl(var(--baby-pink))] fill-current" />
+                ))}
+                {[4,5].map((star) => (
+                  <Star key={star} className="w-4 h-4 text-[hsl(var(--navy-blue))] fill-current" />
                 ))}
                 <span className="text-sm font-bold text-foreground ml-2">4.9/5 from our community</span>
               </div>

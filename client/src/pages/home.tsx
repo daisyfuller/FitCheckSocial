@@ -44,8 +44,8 @@ export default function Home() {
             <p className="text-muted-foreground">loading your style feed...</p>
             <div className="mt-4 flex justify-center space-x-1">
               <div className="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
-              <div className="w-2 h-2 bg-muted rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
-              <div className="w-2 h-2 bg-muted-foreground rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+              <div className="w-2 h-2 bg-[hsl(var(--baby-pink))] rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+              <div className="w-2 h-2 bg-[hsl(var(--navy-blue))] rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
             </div>
           </div>
         </div>
@@ -70,7 +70,7 @@ export default function Home() {
               className="hover:bg-muted rounded-lg"
               data-testid="button-notifications"
             >
-              <Bell className="w-5 h-5" />
+              <Bell className="w-5 h-5 text-[hsl(var(--baby-pink))]" />
             </Button>
             <Button
               variant="ghost"
@@ -78,7 +78,7 @@ export default function Home() {
               className="hover:bg-muted rounded-lg"
               data-testid="button-messages"
             >
-              <Send className="w-5 h-5" />
+              <Send className="w-5 h-5 text-[hsl(var(--navy-blue))]" />
             </Button>
           </div>
         </div>
