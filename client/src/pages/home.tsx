@@ -111,7 +111,7 @@ export default function Home() {
                 be the first to share your style and inspire the community
               </p>
               <Button 
-                className="bg-[hsl(var(--baby-pink))] text-white font-semibold px-8 py-3 hover:bg-[hsl(var(--baby-pink))]/90"
+                className="bg-[#ff69b4] text-white font-semibold px-8 py-3 hover:bg-[#ff69b4]/90"
                 data-testid="button-create-first-post"
               >
                 share your first fit

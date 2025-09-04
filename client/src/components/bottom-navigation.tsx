@@ -74,7 +74,7 @@ export default function BottomNavigation({ currentPage }: BottomNavigationProps)
             onClick={() => setIsCreateModalOpen(true)}
             data-testid="nav-create"
           >
-            <div className="w-10 h-10 bg-[hsl(var(--baby-pink))] rounded-full flex items-center justify-center mb-1">
+            <div className="w-10 h-10 bg-[#ff69b4] rounded-full flex items-center justify-center mb-1">
               <Plus className="w-5 h-5 text-white" />
             </div>
           </Button>
