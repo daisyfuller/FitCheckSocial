@@ -20,7 +20,7 @@ export default function Friends() {
       <header className="bg-primary px-4 py-3 sticky top-0 z-50">
         <div className="flex items-center space-x-2">
           <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
-            <span className="text-primary font-bold text-lg font-display">✓</span>
+            <span className="text-[hsl(var(--baby-pink))] font-bold text-lg font-display">✓</span>
           </div>
           <h1 className="text-white font-bold text-xl font-display">Friends</h1>
         </div>
