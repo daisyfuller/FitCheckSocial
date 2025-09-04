@@ -59,7 +59,9 @@ export default function Home() {
       <header className="bg-background px-4 py-3 sticky top-0 z-50 border-b">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <img src="/fit.png" alt="Fit Logo" className="w-6 h-6" />
+            <div className="w-6 h-6 bg-[hsl(var(--baby-pink))] rounded-md flex items-center justify-center">
+              <span className="text-white text-xs font-bold">F</span>
+            </div>
             <h1 className="text-2xl font-bold tracking-tight text-chunky">
               fit<span className="text-[hsl(var(--baby-pink))]">check</span>
             </h1>
