@@ -94,7 +94,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Posts routes
   app.get('/api/posts/feed', async (req, res) => {
     try {
-      const userId = req.user?.claims?.sub;
+      const userId = (req.user as any)?.claims?.sub;
       const limit = parseInt(req.query.limit as string) || 50;
       const posts = await storage.getFeedPosts(userId, limit);
       res.json(posts);

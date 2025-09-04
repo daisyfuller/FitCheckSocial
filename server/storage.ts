@@ -170,7 +170,7 @@ export class DatabaseStorage implements IStorage {
     const result = await db
       .delete(posts)
       .where(and(eq(posts.id, id), eq(posts.userId, userId)));
-    return result.rowCount > 0;
+    return (result.rowCount || 0) > 0;
   }
 
   // Brand operations
@@ -274,7 +274,7 @@ export class DatabaseStorage implements IStorage {
     const result = await db
       .delete(comments)
       .where(and(eq(comments.id, id), eq(comments.userId, userId)));
-    return result.rowCount > 0;
+    return (result.rowCount || 0) > 0;
   }
 
   // Follow operations

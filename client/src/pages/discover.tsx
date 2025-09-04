@@ -18,13 +18,13 @@ export default function Discover() {
   });
 
   // Filter posts by selected color palette
-  const filteredPosts = posts?.filter((post: any) => {
+  const filteredPosts = Array.isArray(posts) ? posts.filter((post: any) => {
     if (!selectedPalette) return true;
     // Simulate color palette matching - in a real app this would be based on image analysis
     const postPalette = post.id % 4; // Mock palette assignment
     const paletteIndex = colorPalettes.findIndex(p => p.name === selectedPalette);
     return postPalette === paletteIndex;
-  }) || [];
+  }) : [];
 
   // Trending hashtags for Y2K aesthetic
   const trendingTags = [

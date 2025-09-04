@@ -18,8 +18,8 @@ export default function Profile() {
   const { userId } = useParams();
   
   // If no userId provided, show current user's profile
-  const profileUserId = userId || currentUser?.id;
-  const isOwnProfile = !userId || userId === currentUser?.id;
+  const profileUserId = userId || (currentUser as any)?.id || '';
+  const isOwnProfile = !userId || userId === (currentUser as any)?.id;
 
   const { data: profileUser, isLoading: profileLoading } = useQuery({
     queryKey: [`/api/auth/user`],
@@ -132,8 +132,8 @@ export default function Profile() {
           </section>
         ) : displayUser ? (
           <UserProfileSection 
-            user={displayUser} 
-            stats={stats}
+            user={{ id: (displayUser as any)?.id || '', ...displayUser }} 
+            stats={stats as { postsCount: number; followersCount: number; followingCount: number; likesCount: number; } | undefined}
             isOwnProfile={isOwnProfile}
           />
         ) : null}
@@ -150,7 +150,7 @@ export default function Profile() {
                 </div>
               ))}
             </div>
-          ) : posts?.length === 0 ? (
+          ) : Array.isArray(posts) && posts.length === 0 ? (
             <div className="text-center py-12">
               <h3 className="font-bold text-lg font-display mb-2">
                 {isOwnProfile ? "No fits shared yet!" : "No posts yet"}
@@ -172,9 +172,9 @@ export default function Profile() {
             </div>
           ) : (
             <MasonryGrid>
-              {posts?.map((post: any) => (
+              {Array.isArray(posts) ? posts.map((post: any) => (
                 <OutfitPost key={post.id} post={post} />
-              ))}
+              )) : null}
             </MasonryGrid>
           )}
         </section>

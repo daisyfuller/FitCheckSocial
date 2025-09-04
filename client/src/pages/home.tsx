@@ -24,10 +24,7 @@ export default function Home() {
 
   const createPostMutation = useMutation({
     mutationFn: async (postData: any) => {
-      return apiRequest("/api/posts", {
-        method: "POST",
-        body: JSON.stringify(postData),
-      });
+      return apiRequest("POST", "/api/posts", postData);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/posts/feed"] });
@@ -161,11 +158,9 @@ export default function Home() {
                 <Button
                   onClick={async () => {
                     try {
-                      const response = await fetch('/api/create-sample-posts', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' }
-                      });
-                      if (response.ok) {
+                      const response = await apiRequest('POST', '/api/create-sample-posts');
+                      if (response) {
+                        queryClient.invalidateQueries({ queryKey: ["/api/posts/feed"] });
                         window.location.reload();
                       }
                     } catch (error) {
@@ -180,9 +175,10 @@ export default function Home() {
                   onComplete={handleUploadComplete}
                   buttonClassName="bg-[#FCACD7] text-white font-semibold px-8 py-3 hover:bg-[#FCACD7]/90"
                 >
-                <Camera className="w-5 h-5 mr-2" />
-                share your first fit
-              </ObjectUploader>
+                  <Camera className="w-5 h-5 mr-2" />
+                  share your first fit
+                </ObjectUploader>
+              </div>
             </div>
           ) : Array.isArray(posts) ? (
             <MasonryGrid>
