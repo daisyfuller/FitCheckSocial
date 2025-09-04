@@ -1,34 +1,25 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Heart, Users, Sparkles, Star, Camera } from "lucide-react";
-import FitLogo from "@/components/fit-logo";
 
 export default function Landing() {
   return (
     <div className="app-container">
       <div className="min-h-screen flex flex-col relative overflow-hidden">
-        {/* Floating Decorative Elements */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-20 left-8 w-16 h-16 bg-gradient-primary rounded-full opacity-20 animate-float"></div>
-          <div className="absolute top-40 right-12 w-12 h-12 bg-gradient-secondary rounded-full opacity-25 animate-float" style={{animationDelay: '1s'}}></div>
-          <div className="absolute bottom-32 left-16 w-20 h-20 bg-gradient-accent rounded-full opacity-15 animate-float" style={{animationDelay: '2s'}}></div>
-          <div className="absolute top-60 left-1/2 w-8 h-8 bg-gradient-rainbow rounded-full opacity-30 animate-float" style={{animationDelay: '0.5s'}}></div>
-        </div>
 
         {/* Header */}
-        <header className="flex items-center justify-center py-8 relative z-10">
-          <div className="flex items-center space-x-4 animate-bounce-in">
-            <FitLogo size="xl" className="animate-float w-28 h-28" />
-            <div>
-              <h1 className="text-5xl font-bold text-foreground tracking-tight">check</h1>
-              <p className="text-sm text-muted-foreground tracking-wide font-medium">STYLE COLLECTIVE</p>
-            </div>
+        <header className="flex items-center justify-center py-8">
+          <div className="text-center">
+            <h1 className="text-5xl font-bold text-foreground tracking-tight mb-2">
+              fit<span className="text-green-500">✓</span>
+            </h1>
+            <p className="text-sm text-muted-foreground tracking-wide font-medium">STYLE COLLECTIVE</p>
           </div>
         </header>
 
         {/* Hero Section */}
         <main className="flex-1 px-6 flex flex-col justify-center items-center text-center relative z-10">
-          <div className="mb-12 animate-bounce-in" style={{animationDelay: '0.2s'}}>
+          <div className="mb-12">
             <h2 className="text-6xl font-bold mb-6 text-foreground leading-tight tracking-tight">
               build confidence in yourself and your{" "}
               <span className="text-primary">outfit</span>
@@ -37,15 +28,14 @@ export default function Landing() {
               share your daily fits, discover new styles, and connect with like-minded fashion enthusiasts
             </p>
             
-            {/* Clean Taglines */}
             <div className="space-y-4 mb-10">
-              <div className="glass-card rounded-2xl px-6 py-3 inline-block">
-                <p className="text-xl text-primary font-medium">
+              <div className="bg-muted rounded-xl px-6 py-3 inline-block">
+                <p className="text-lg font-medium">
                   "sharing is caring"
                 </p>
               </div>
-              <div className="glass-card rounded-2xl px-6 py-3 inline-block">
-                <p className="text-xl text-secondary font-medium">
+              <div className="bg-muted rounded-xl px-6 py-3 inline-block">
+                <p className="text-lg font-medium">
                   "your style, your story"
                 </p>
               </div>
@@ -53,10 +43,10 @@ export default function Landing() {
           </div>
 
           {/* Enhanced Features */}
-          <div className="grid gap-6 mb-12 w-full max-w-md animate-bounce-in" style={{animationDelay: '0.4s'}}>
-            <Card className="glass-card rounded-2xl border-2 border-card-border hover:shadow-pink transition-all duration-300">
+          <div className="grid gap-6 mb-12 w-full max-w-md">
+            <Card className="rounded-xl">
               <CardContent className="flex items-center space-x-4 p-6">
-                <div className="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center shadow-pink">
+                <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
                   <Heart className="w-6 h-6 text-white" />
                 </div>
                 <div className="text-left">
@@ -66,9 +56,9 @@ export default function Landing() {
               </CardContent>
             </Card>
             
-            <Card className="glass-card rounded-2xl border-2 border-card-border hover:shadow-cyan transition-all duration-300">
+            <Card className="rounded-xl">
               <CardContent className="flex items-center space-x-4 p-6">
-                <div className="w-12 h-12 bg-gradient-secondary rounded-xl flex items-center justify-center shadow-cyan">
+                <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
                   <Users className="w-6 h-6 text-white" />
                 </div>
                 <div className="text-left">
@@ -78,9 +68,9 @@ export default function Landing() {
               </CardContent>
             </Card>
             
-            <Card className="glass-card rounded-2xl border-2 border-card-border hover:shadow-purple transition-all duration-300">
+            <Card className="rounded-xl">
               <CardContent className="flex items-center space-x-4 p-6">
-                <div className="w-12 h-12 bg-gradient-accent rounded-xl flex items-center justify-center shadow-purple">
+                <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
                   <Sparkles className="w-6 h-6 text-white" />
                 </div>
                 <div className="text-left">
@@ -92,10 +82,10 @@ export default function Landing() {
           </div>
 
           {/* Enhanced CTA Section */}
-          <div className="w-full max-w-sm animate-bounce-in" style={{animationDelay: '0.6s'}}>
+          <div className="w-full max-w-sm">
             <Button 
               size="lg"
-              className="btn-primary w-full text-primary-foreground py-6 text-xl rounded-2xl shadow-glow hover:shadow-glow transform transition-all duration-300 hover:scale-105 font-semibold"
+              className="bg-primary text-primary-foreground w-full py-6 text-xl rounded-xl font-semibold"
               onClick={() => window.location.href = '/api/login'}
               data-testid="button-login"
             >
@@ -111,20 +101,20 @@ export default function Landing() {
                 {[1,2,3,4,5].map((star) => (
                   <Star key={star} className="w-4 h-4 text-warning fill-current" />
                 ))}
-                <span className="text-sm font-bold text-foreground ml-2">4.9/5 ★ from our community</span>
+                <span className="text-sm font-bold text-foreground ml-2">4.9/5 from our community</span>
               </div>
             </div>
           </div>
         </main>
 
         {/* Enhanced Footer */}
-        <footer className="py-8 text-center relative z-10">
-          <div className="glass-card inline-block px-6 py-3 rounded-2xl">
+        <footer className="py-8 text-center">
+          <div className="bg-muted inline-block px-6 py-3 rounded-xl">
             <p className="text-sm text-muted-foreground font-medium">
-              Made with <span className="text-primary">love</span> for Gen Z fashion lovers
+              Made with <span className="text-green-500">✓</span> for Gen Z fashion lovers
             </p>
-            <p className="text-xs text-muted-foreground font-cyber mt-1">
-              EST. 2025 • Y2K REVIVAL
+            <p className="text-xs text-muted-foreground mt-1">
+              EST. 2025
             </p>
           </div>
         </footer>

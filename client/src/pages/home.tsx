@@ -5,7 +5,6 @@ import { useToast } from "@/hooks/use-toast";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { Button } from "@/components/ui/button";
 import { Bell, Send } from "lucide-react";
-import FitLogo from "@/components/fit-logo";
 import MasonryGrid from "@/components/ui/masonry-grid";
 import OutfitPost from "@/components/outfit-post";
 import BottomNavigation from "@/components/bottom-navigation";
@@ -38,13 +37,15 @@ export default function Home() {
     return (
       <div className="app-container">
         <div className="min-h-screen flex items-center justify-center">
-          <div className="text-center animate-pulse-glow">
-            <FitLogo size="lg" className="mx-auto mb-4 w-16 h-16" />
+          <div className="text-center">
+            <div className="text-4xl font-bold mb-4">
+              fit<span className="text-green-500">✓</span>
+            </div>
             <p className="text-muted-foreground">loading your style feed...</p>
             <div className="mt-4 flex justify-center space-x-1">
               <div className="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
-              <div className="w-2 h-2 bg-secondary rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
-              <div className="w-2 h-2 bg-accent rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+              <div className="w-2 h-2 bg-muted rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+              <div className="w-2 h-2 bg-muted-foreground rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
             </div>
           </div>
         </div>
@@ -58,13 +59,15 @@ export default function Home() {
       <header className="bg-background px-4 py-3 sticky top-0 z-50 border-b">
         <div className="flex items-center justify-between">
           <div className="flex items-center">
-            <h1 className="text-2xl font-bold tracking-tight">fit check</h1>
+            <h1 className="text-2xl font-bold tracking-tight">
+              fit<span className="text-green-500">✓</span>
+            </h1>
           </div>
           <div className="flex items-center space-x-2">
             <Button
               variant="ghost"
               size="sm"
-              className="nav-item text-white/80 hover:text-white hover:bg-white/20 rounded-xl p-2 transition-all duration-300"
+              className="hover:bg-muted rounded-lg"
               data-testid="button-notifications"
             >
               <Bell className="w-5 h-5" />
@@ -72,7 +75,7 @@ export default function Home() {
             <Button
               variant="ghost"
               size="sm"
-              className="nav-item text-white/80 hover:text-white hover:bg-white/20 rounded-xl p-2 transition-all duration-300"
+              className="hover:bg-muted rounded-lg"
               data-testid="button-messages"
             >
               <Send className="w-5 h-5" />
@@ -86,43 +89,32 @@ export default function Home() {
         {/* Feed */}
         <section className="p-4">
           {postsLoading ? (
-            <div className="masonry-grid">
+            <div className="grid grid-cols-2 gap-4">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="masonry-item">
-                  <Skeleton className="w-full h-64 rounded-lg mb-3" />
-                  <Skeleton className="w-3/4 h-4 mb-2" />
+                <div key={i} className="space-y-3">
+                  <Skeleton className="w-full h-64 rounded-lg" />
+                  <Skeleton className="w-3/4 h-4" />
                   <Skeleton className="w-1/2 h-3" />
                 </div>
               ))}
             </div>
           ) : Array.isArray(posts) && posts.length === 0 ? (
             <div className="text-center py-16">
-              <div className="mx-auto mb-6 animate-pulse-glow w-16 h-16 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
-                <div className="text-4xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                  f✓
+              <div className="mx-auto mb-6 w-16 h-16 rounded-full bg-muted flex items-center justify-center">
+                <div className="text-2xl font-bold">
+                  fit<span className="text-green-500">✓</span>
                 </div>
               </div>
-              <h3 className="text-3xl font-bold mb-3 tracking-tight">no fits yet!</h3>
-              <p className="text-muted-foreground text-lg mb-6 max-w-sm mx-auto leading-relaxed">
+              <h3 className="text-2xl font-bold mb-3 tracking-tight">no fits yet!</h3>
+              <p className="text-muted-foreground mb-6 max-w-sm mx-auto">
                 be the first to share your style and inspire the community
               </p>
               <Button 
-                className="btn-primary text-primary-foreground font-semibold px-8 py-3 text-lg rounded-2xl shadow-glow"
+                className="bg-primary text-primary-foreground font-semibold px-8 py-3"
                 data-testid="button-create-first-post"
               >
                 share your first fit
               </Button>
-              <div className="mt-8 flex justify-center space-x-4">
-                <div className="glass-card px-4 py-2 rounded-xl">
-                  <p className="text-sm font-medium text-primary">day fits</p>
-                </div>
-                <div className="glass-card px-4 py-2 rounded-xl">
-                  <p className="text-sm font-medium text-secondary">night looks</p>
-                </div>
-                <div className="glass-card px-4 py-2 rounded-xl">
-                  <p className="text-sm font-medium text-accent">style inspo</p>
-                </div>
-              </div>
             </div>
           ) : Array.isArray(posts) ? (
             <MasonryGrid>
