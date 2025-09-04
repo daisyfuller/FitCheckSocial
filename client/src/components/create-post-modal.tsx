@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { apiRequest } from "@/lib/queryClient";
-import { Camera, Sun, Moon, X } from "lucide-react";
+import { Camera, Sun, Moon, X, Image } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface CreatePostModalProps {
@@ -19,6 +19,10 @@ export default function CreatePostModal({ isOpen, onClose }: CreatePostModalProp
   const [caption, setCaption] = useState("");
   const [timeOfDay, setTimeOfDay] = useState<"day" | "night">("day");
   const [imageUrl, setImageUrl] = useState("");
+  const [showCamera, setShowCamera] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
 
   const createPostMutation = useMutation({
     mutationFn: async (postData: { imageUrl: string; caption?: string; timeOfDay: "day" | "night" }) => {
@@ -58,7 +62,52 @@ export default function CreatePostModal({ isOpen, onClose }: CreatePostModalProp
     setCaption("");
     setImageUrl("");
     setTimeOfDay("day");
+    stopCamera();
     onClose();
+  };
+
+  const startCamera = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user' } // Front camera for selfies
+      });
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+      }
+      setShowCamera(true);
+    } catch (error) {
+      toast({
+        title: "Camera Error",
+        description: "Unable to access camera. Please check permissions.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const stopCamera = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach(track => track.stop());
+      streamRef.current = null;
+    }
+    setShowCamera(false);
+  };
+
+  const takePicture = () => {
+    if (videoRef.current && canvasRef.current) {
+      const canvas = canvasRef.current;
+      const video = videoRef.current;
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.drawImage(video, 0, 0);
+        const imageDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+        setImageUrl(imageDataUrl);
+        stopCamera();
+      }
+    }
   };
 
   const handleSubmit = () => {
@@ -101,8 +150,36 @@ export default function CreatePostModal({ isOpen, onClose }: CreatePostModalProp
         </div>
         
         {/* Photo Upload Area */}
-        <div className="border-2 border-dashed border-border rounded-lg p-8 text-center mb-4">
-          {imageUrl ? (
+        <div className="border-2 border-dashed border-border rounded-lg p-6 text-center mb-4">
+          {showCamera ? (
+            <div className="relative">
+              <video
+                ref={videoRef}
+                autoPlay
+                playsInline
+                className="w-full h-64 object-cover rounded-lg bg-black"
+                data-testid="video-camera"
+              />
+              <canvas ref={canvasRef} className="hidden" />
+              <div className="flex justify-center space-x-3 mt-4">
+                <Button
+                  onClick={takePicture}
+                  className="bg-[#FCACD7] hover:bg-[#FCACD7]/90 text-white px-6 py-2 rounded-full font-semibold"
+                  data-testid="button-capture"
+                >
+                  Capture
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={stopCamera}
+                  className="px-6 py-2 rounded-full"
+                  data-testid="button-cancel-camera"
+                >
+                  Cancel
+                </Button>
+              </div>
+            </div>
+          ) : imageUrl ? (
             <div className="relative">
               <img 
                 src={imageUrl} 
@@ -125,6 +202,42 @@ export default function CreatePostModal({ isOpen, onClose }: CreatePostModalProp
               <Camera className="w-12 h-12 text-muted-foreground mx-auto mb-3" />
               <p className="text-muted-foreground font-medium mb-2">Add your outfit photo</p>
               <p className="text-xs text-muted-foreground mb-4">Show off your style!</p>
+              <div className="flex flex-col space-y-3">
+                <Button
+                  onClick={startCamera}
+                  className="bg-[#FCACD7] hover:bg-[#FCACD7]/90 text-white font-semibold rounded-lg py-3"
+                  data-testid="button-take-photo"
+                >
+                  <Camera className="w-4 h-4 mr-2" />
+                  Take Photo
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => document.getElementById('file-input')?.click()}
+                  className="font-semibold rounded-lg py-3"
+                  data-testid="button-choose-from-gallery"
+                >
+                  <Image className="w-4 h-4 mr-2" />
+                  Choose from Gallery
+                </Button>
+                <input
+                  id="file-input"
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      const reader = new FileReader();
+                      reader.onload = (event) => {
+                        setImageUrl(event.target?.result as string);
+                      };
+                      reader.readAsDataURL(file);
+                    }
+                  }}
+                  data-testid="input-file"
+                />
+              </div>
             </>
           )}
         </div>
