@@ -19,9 +19,9 @@ export default function Friends() {
       {/* Header */}
       <header className="bg-background px-4 py-4 sticky top-0 z-50 border-b">
         <div className="flex items-center space-x-2">
-          <img src="/fit.png" alt="Fit Logo" className="w-[65px] h-[65px]" />
-          <h1 className="text-2xl font-bold tracking-tight text-chunky">
-            fit<span className="text-[hsl(var(--baby-pink))]">check</span>
+          <img src="/fit.png" alt="Fit Logo" className="w-[85px] h-[85px] -mr-2" />
+          <h1 className="text-3xl font-bold tracking-tight text-chunky">
+            fit<span className="text-[#FCACD7]">check</span>
           </h1>
         </div>
       </header>

@@ -49,7 +49,7 @@ export default function Discover() {
       <header className="header-primary px-4 py-2 sticky top-0 z-50 border-b border-white/20">
         <div className="flex items-center">
           <img src="/fit.png" alt="Fit Logo" className="w-[85px] h-[85px] -mr-2" />
-          <h1 className="text-white text-3xl text-chunky">
+          <h1 className="text-3xl font-bold tracking-tight text-chunky">
             fit<span className="text-[#FCACD7]">check</span>
           </h1>
         </div>

@@ -91,9 +91,9 @@ export default function Profile() {
             )}
             <div>
               <div className="flex items-center">
-                <img src="/fit.png" alt="Fit Logo" className="w-10 h-10 -mr-1" />
-                <h1 className="text-white text-2xl text-chunky text-glow-pink">
-                  {isOwnProfile ? "your profile" : "profile"}
+                <img src="/fit.png" alt="Fit Logo" className="w-[85px] h-[85px] -mr-2" />
+                <h1 className="text-3xl font-bold tracking-tight text-chunky">
+                  fit<span className="text-[#FCACD7]">check</span>
                 </h1>
               </div>
               <p className="text-white/70 text-xs font-cyber tracking-wider">STYLE ARCHIVE</p>
