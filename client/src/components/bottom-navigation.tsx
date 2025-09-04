@@ -87,11 +87,11 @@ export default function BottomNavigation({ currentPage }: BottomNavigationProps)
           >
             <Users className={cn(
               "w-5 h-5 mb-1",
-              currentPage === "friends" ? "text-primary" : "text-[hsl(var(--navy-blue))]"
+              currentPage === "friends" ? "text-primary" : "text-[#1E40AF]"
             )} />
             <span className={cn(
               "text-xs",
-              currentPage === "friends" ? "text-primary font-medium" : "text-[hsl(var(--navy-blue))]"
+              currentPage === "friends" ? "text-primary font-medium" : "text-[#1E40AF]"
             )}>
               Friends
             </span>

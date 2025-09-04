@@ -88,7 +88,7 @@ export default function Discover() {
                 key={index}
                 variant="outline"
                 size="sm"
-                className="rounded-full text-xs font-medium hover:bg-primary hover:text-primary-foreground"
+                className="rounded-full text-xs font-medium hover:bg-[#1E40AF] hover:text-white border-[#1E40AF]/20 text-[#1E40AF]"
                 data-testid={`button-tag-${index}`}
               >
                 {tag}
@@ -100,7 +100,7 @@ export default function Discover() {
         {/* Color Palettes */}
         <section className="p-4 bg-white border-b border-border">
           <div className="flex items-center space-x-2 mb-3">
-            <Sparkles className="w-5 h-5 text-[hsl(var(--navy-blue))]" />
+            <Sparkles className="w-5 h-5 text-[#1E40AF]" />
             <h2 className="font-bold text-lg text-chunky">Color Inspiration</h2>
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -132,7 +132,7 @@ export default function Discover() {
         <section className="p-4">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center space-x-2">
-              <Heart className="w-5 h-5 text-[hsl(var(--navy-blue))]" />
+              <Heart className="w-5 h-5 text-[#1E40AF]" />
               <h2 className="font-bold text-lg text-chunky">
                 {selectedPalette ? `${selectedPalette} Fits` : 'For You'}
               </h2>
