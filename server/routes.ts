@@ -180,6 +180,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Save/bookmark routes
+  app.post('/api/posts/:id/save', isAuthenticated, async (req: any, res) => {
+    try {
+      const { id } = req.params;
+      const userId = req.user.claims.sub;
+      
+      // For now, just return a mock response since we don't have a saves table
+      // In a real app, you'd implement a saves/bookmarks table
+      const saved = Math.random() > 0.5; // Mock toggle behavior
+      
+      res.json({ saved });
+    } catch (error) {
+      console.error("Error toggling save:", error);
+      res.status(500).json({ message: "Failed to toggle save" });
+    }
+  });
+
   // Comments routes
   app.get('/api/posts/:id/comments', async (req, res) => {
     try {
@@ -299,6 +316,52 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error toggling follow:", error);
       res.status(500).json({ message: "Failed to toggle follow" });
+    }
+  });
+
+  // Create sample posts for demonstration
+  app.post('/api/create-sample-posts', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      
+      // Sample fashion outfit posts
+      const samplePosts = [
+        {
+          userId,
+          imageUrl: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400",
+          caption: "Y2K vibes with this metallic mini dress ✨ Perfect for a night out!",
+          timeOfDay: "night" as const
+        },
+        {
+          userId,
+          imageUrl: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400", 
+          caption: "Casual Sunday brunch look 🥐 Love how these wide-leg jeans feel so comfy yet chic",
+          timeOfDay: "day" as const
+        },
+        {
+          userId,
+          imageUrl: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400",
+          caption: "Channeling main character energy in this blazer combo 💼✨",
+          timeOfDay: "day" as const
+        },
+        {
+          userId,
+          imageUrl: "https://images.unsplash.com/photo-1502720705749-871143f0e671?w=400",
+          caption: "Soft grunge meets street style 🌟 This oversized sweater is everything",
+          timeOfDay: "day" as const
+        }
+      ];
+
+      const createdPosts = [];
+      for (const postData of samplePosts) {
+        const post = await storage.createPost(postData);
+        createdPosts.push(post);
+      }
+
+      res.json({ message: "Sample posts created", posts: createdPosts });
+    } catch (error) {
+      console.error("Error creating sample posts:", error);
+      res.status(500).json({ message: "Failed to create sample posts" });
     }
   });
 

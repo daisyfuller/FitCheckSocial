@@ -154,13 +154,32 @@ export default function Home() {
                 <img src="/fit.png" alt="Fit Logo" className="w-[480px] h-[480px]" />
               </div>
               <h3 className="text-2xl font-bold mb-4 tracking-tight text-chunky">no fits yet!</h3>
-              <p className="text-muted-foreground mb-8 max-w-sm mx-auto leading-relaxed">
+              <p className="text-muted-foreground mb-6 max-w-sm mx-auto leading-relaxed">
                 be the first to share your style and inspire the community
               </p>
-              <ObjectUploader
-                onComplete={handleUploadComplete}
-                buttonClassName="bg-[#FCACD7] text-white font-semibold px-8 py-3 hover:bg-[#FCACD7]/90"
-              >
+              <div className="flex flex-col space-y-3">
+                <Button
+                  onClick={async () => {
+                    try {
+                      const response = await fetch('/api/create-sample-posts', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' }
+                      });
+                      if (response.ok) {
+                        window.location.reload();
+                      }
+                    } catch (error) {
+                      console.error('Failed to create sample posts:', error);
+                    }
+                  }}
+                  className="bg-blue-500 hover:bg-blue-600 text-white"
+                >
+                  🎭 Add Sample Posts
+                </Button>
+                <ObjectUploader
+                  onComplete={handleUploadComplete}
+                  buttonClassName="bg-[#FCACD7] text-white font-semibold px-8 py-3 hover:bg-[#FCACD7]/90"
+                >
                 <Camera className="w-5 h-5 mr-2" />
                 share your first fit
               </ObjectUploader>
