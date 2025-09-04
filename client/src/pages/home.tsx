@@ -60,7 +60,7 @@ export default function Home() {
     // Create the post with the uploaded image
     createPostMutation.mutate({
       imageUrl: objectPath,
-      caption: "Check out my fit! 💫",
+      caption: "Check out my fit!",
       timeOfDay: "afternoon"
     });
   };

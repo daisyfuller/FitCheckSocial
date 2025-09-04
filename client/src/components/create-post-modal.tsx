@@ -28,7 +28,7 @@ export default function CreatePostModal({ isOpen, onClose }: CreatePostModalProp
     onSuccess: () => {
       toast({
         title: "Success",
-        description: "Your fit has been shared! ✨",
+        description: "Your fit has been shared!",
       });
       queryClient.invalidateQueries({ queryKey: ["/api/posts/feed"] });
       queryClient.invalidateQueries({ queryKey: ["/api/posts/user"] });
@@ -125,14 +125,6 @@ export default function CreatePostModal({ isOpen, onClose }: CreatePostModalProp
               <Camera className="w-12 h-12 text-muted-foreground mx-auto mb-3" />
               <p className="text-muted-foreground font-medium mb-2">Add your outfit photo</p>
               <p className="text-xs text-muted-foreground mb-4">Show off your style!</p>
-              <input
-                type="url"
-                placeholder="Paste image URL..."
-                value={imageUrl}
-                onChange={(e) => setImageUrl(e.target.value)}
-                className="w-full p-2 border border-border rounded-lg text-sm"
-                data-testid="input-image-url"
-              />
             </>
           )}
         </div>
@@ -199,7 +191,7 @@ export default function CreatePostModal({ isOpen, onClose }: CreatePostModalProp
             disabled={createPostMutation.isPending}
             data-testid="button-share"
           >
-            {createPostMutation.isPending ? "Sharing..." : "Share Fit ✨"}
+            {createPostMutation.isPending ? "Sharing..." : "Share Fit"}
           </Button>
         </div>
       </div>

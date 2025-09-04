@@ -67,7 +67,7 @@ export default function Landing() {
               className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 text-lg font-bold font-display rounded-2xl shadow-lg transition-all duration-200 hover:scale-105"
               data-testid="button-login"
             >
-              Start Your Fit Journey ✨
+              Start Your Fit Journey
             </Button>
             <p className="text-xs text-muted-foreground mt-4">Join the Y2K fashion revival</p>
           </div>

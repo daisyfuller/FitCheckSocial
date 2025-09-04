@@ -150,7 +150,6 @@ export default function Profile() {
           ) : posts?.length === 0 ? (
             <div className="text-center py-12">
               <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">📸</span>
               </div>
               <h3 className="font-bold text-lg font-display mb-2">
                 {isOwnProfile ? "No fits shared yet!" : "No posts yet"}
@@ -166,7 +165,7 @@ export default function Profile() {
                   className="bg-[#FCACD7] hover:bg-[#FCACD7]/90 text-white font-display"
                   data-testid="button-create-first-post"
                 >
-                  Share Your First Fit ✨
+                  Share Your First Fit
                 </Button>
               )}
             </div>

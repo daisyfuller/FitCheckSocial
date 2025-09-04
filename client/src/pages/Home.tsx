@@ -120,7 +120,7 @@ export default function Home() {
               className="bg-primary hover:bg-primary/90 text-primary-foreground font-display font-semibold"
               data-testid="button-create-first-post"
             >
-              Share Your First Fit ✨
+              Share Your First Fit
             </Button>
           </div>
         ) : (

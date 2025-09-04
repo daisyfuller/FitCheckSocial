@@ -65,7 +65,7 @@ export default function UserProfileSection({ user, stats, isOwnProfile }: UserPr
             {displayName}
           </h2>
           <p className="text-muted-foreground text-sm" data-testid="text-bio">
-            {user.bio || "✨ OOTD enthusiast • Y2K lover • Fashion queen"}
+            {user.bio || "OOTD enthusiast • Y2K lover • Fashion queen"}
           </p>
           
           {/* Style Aesthetic Tags */}
