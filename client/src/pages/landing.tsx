@@ -11,7 +11,7 @@ export default function Landing() {
         <header className="flex items-center justify-center py-8">
           <div className="text-center">
             <h1 className="text-5xl font-bold text-foreground tracking-tight mb-2">
-              fit<span className="text-green-500">check</span>
+              fit<span className="text-[hsl(var(--baby-pink))]">check</span>
             </h1>
             <p className="text-sm text-muted-foreground tracking-wide font-medium">STYLE COLLECTIVE</p>
           </div>
@@ -114,7 +114,7 @@ export default function Landing() {
         <footer className="py-8 text-center">
           <div className="bg-muted inline-block px-6 py-3 rounded-xl">
             <p className="text-sm text-muted-foreground font-medium">
-              Made with <span className="text-green-500">love</span> for Gen Z fashion lovers
+              Made with <span className="text-[hsl(var(--baby-pink))]">love</span> for Gen Z fashion lovers
             </p>
             <p className="text-xs text-muted-foreground mt-1">
               EST. 2025
