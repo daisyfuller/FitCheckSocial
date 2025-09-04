@@ -105,7 +105,7 @@ export default function Discover() {
                   {palette.colors.map((color, colorIndex) => (
                     <div
                       key={colorIndex}
-                      className="w-6 h-6 rounded-lg border border-border"
+                      className="w-6 h-6 rounded-full border border-border"
                       style={{ backgroundColor: color }}
                     />
                   ))}
