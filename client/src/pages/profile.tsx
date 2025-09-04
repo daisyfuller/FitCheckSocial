@@ -163,7 +163,7 @@ export default function Profile() {
               </p>
               {isOwnProfile && (
                 <Button 
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground font-display"
+                  className="bg-[#FCACD7] hover:bg-[#FCACD7]/90 text-white font-display"
                   data-testid="button-create-first-post"
                 >
                   Share Your First Fit ✨
