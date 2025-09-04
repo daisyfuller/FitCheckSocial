@@ -56,10 +56,10 @@ export default function Home() {
   return (
     <div className="app-container">
       {/* Enhanced Header */}
-      <header className="bg-background px-4 py-3 sticky top-0 z-50 border-b">
+      <header className="bg-background px-4 py-4 sticky top-0 z-50 border-b">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <img src="/fit.png" alt="Fit Logo" className="w-[45px] h-[45px]" />
+            <img src="/fit.png" alt="Fit Logo" className="w-[65px] h-[65px]" />
             <h1 className="text-2xl font-bold tracking-tight text-chunky">
               fit<span className="text-[hsl(var(--baby-pink))]">check</span>
             </h1>
