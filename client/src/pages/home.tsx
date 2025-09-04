@@ -150,7 +150,7 @@ export default function Home() {
             </div>
           ) : Array.isArray(posts) && posts.length === 0 ? (
             <div className="text-center pt-1 pb-4">
-              <div className="mx-auto -mb-8 flex flex-col items-center justify-center">
+              <div className="mx-auto -mb-12 flex flex-col items-center justify-center">
                 <img src="/fit.png" alt="Fit Logo" className="w-[480px] h-[480px]" />
               </div>
               <h3 className="text-2xl font-bold mb-3 tracking-tight text-chunky">no fits yet!</h3>
