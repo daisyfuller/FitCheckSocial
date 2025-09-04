@@ -36,7 +36,7 @@ export default function UserProfileSection({ user, stats, isOwnProfile }: UserPr
   const mockAesthetics = ["Y2K Princess", "Soft Grunge", "Streetwear"];
 
   return (
-    <section className="bg-white p-4 border-b border-border">
+    <section className="p-4 border-b border-border" style={{backgroundColor: '#FFFEF8'}}>
       <div className="flex items-center space-x-4 mb-4">
         {/* Profile Picture with animated border */}
         <div className="relative">

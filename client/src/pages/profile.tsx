@@ -117,7 +117,7 @@ export default function Profile() {
       <main className="pb-20">
         {/* User Profile Section */}
         {profileLoading ? (
-          <section className="bg-white p-4 border-b border-border">
+          <section className="p-4 border-b border-border" style={{backgroundColor: '#FFFEF8'}}>
             <div className="flex items-center space-x-4 mb-4">
               <Skeleton className="w-20 h-20 rounded-full" />
               <div className="flex-1">

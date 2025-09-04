@@ -67,7 +67,7 @@ export default function OutfitPost({ post }: OutfitPostProps) {
   };
 
   return (
-    <div className="masonry-item bg-white rounded-lg overflow-hidden shadow-sm border border-border">
+    <div className="masonry-item rounded-lg overflow-hidden shadow-sm border border-border" style={{backgroundColor: '#FFFEF8'}}>
       <div className="relative">
         <img 
           src={post.imageUrl} 

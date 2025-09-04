@@ -29,7 +29,7 @@ export default function Friends() {
       {/* Main Content */}
       <main className="pb-20">
         {/* Search Section */}
-        <section className="p-4 bg-white border-b border-border">
+        <section className="p-4 border-b border-border" style={{backgroundColor: '#FFFEF8'}}>
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
             <Input

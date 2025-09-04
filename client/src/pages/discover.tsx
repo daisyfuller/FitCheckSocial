@@ -98,7 +98,7 @@ export default function Discover() {
         </section>
 
         {/* Color Palettes */}
-        <section className="p-4 bg-white border-b border-border">
+        <section className="p-4 border-b border-border" style={{backgroundColor: '#FFFEF8'}}>
           <div className="flex items-center space-x-2 mb-3">
             <Sparkles className="w-5 h-5 text-[hsl(var(--navy-blue))]" />
             <h2 className="font-bold text-lg text-chunky">Color Inspiration</h2>
