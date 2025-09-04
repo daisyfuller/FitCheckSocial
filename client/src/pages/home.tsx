@@ -84,8 +84,11 @@ export default function Home() {
       <div className="app-container">
         <div className="min-h-screen flex items-center justify-center">
           <div className="text-center">
-            <div className="text-4xl font-bold mb-4">
-              fit<span className="text-[hsl(var(--baby-pink))]">check</span>
+            <div className="flex items-center justify-center mb-4">
+              <img src="/fit.png" alt="Fit Logo" className="w-16 h-16 mr-3" />
+              <div className="text-4xl font-bold">
+                fit<span className="text-[#FCACD7]">check</span>
+              </div>
             </div>
             <p className="text-muted-foreground">loading your style feed...</p>
             <div className="mt-4 flex justify-center space-x-1">
@@ -102,12 +105,12 @@ export default function Home() {
   return (
     <div className="app-container">
       {/* Enhanced Header */}
-      <header className="bg-background px-4 py-4 sticky top-0 z-50 border-b">
+      <header className="bg-background px-4 py-2 sticky top-0 z-50 border-b">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <img src="/fit.png" alt="Fit Logo" className="w-[65px] h-[65px]" />
-            <h1 className="text-2xl font-bold tracking-tight text-chunky">
-              fit<span className="text-[hsl(var(--baby-pink))]">check</span>
+          <div className="flex items-center space-x-3">
+            <img src="/fit.png" alt="Fit Logo" className="w-[75px] h-[75px]" />
+            <h1 className="text-3xl font-bold tracking-tight text-chunky">
+              fit<span className="text-[#FCACD7]">check</span>
             </h1>
           </div>
           <div className="flex items-center space-x-2">
@@ -147,9 +150,10 @@ export default function Home() {
             </div>
           ) : Array.isArray(posts) && posts.length === 0 ? (
             <div className="text-center py-16">
-              <div className="mx-auto mb-6 w-16 h-16 rounded-full bg-[#FCACD7] flex items-center justify-center">
-                <div className="text-2xl font-bold">
-                  fit<span className="text-[hsl(var(--baby-pink))]">check</span>
+              <div className="mx-auto mb-6 flex items-center justify-center">
+                <img src="/fit.png" alt="Fit Logo" className="w-20 h-20 mr-3" />
+                <div className="text-3xl font-bold">
+                  fit<span className="text-[#FCACD7]">check</span>
                 </div>
               </div>
               <h3 className="text-2xl font-bold mb-3 tracking-tight text-chunky">no fits yet!</h3>

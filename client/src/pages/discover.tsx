@@ -46,11 +46,11 @@ export default function Discover() {
   return (
     <div className="app-container">
       {/* Enhanced Header */}
-      <header className="header-primary px-4 py-4 sticky top-0 z-50 border-b border-white/20">
-        <div className="flex items-center space-x-2">
-          <img src="/fit.png" alt="Fit Logo" className="w-[65px] h-[65px]" />
-          <h1 className="text-white text-2xl text-chunky">
-            fit<span className="text-[hsl(var(--baby-pink))]">check</span>
+      <header className="header-primary px-4 py-2 sticky top-0 z-50 border-b border-white/20">
+        <div className="flex items-center space-x-3">
+          <img src="/fit.png" alt="Fit Logo" className="w-[75px] h-[75px]" />
+          <h1 className="text-white text-3xl text-chunky">
+            fit<span className="text-[#FCACD7]">check</span>
           </h1>
         </div>
       </header>

@@ -75,7 +75,7 @@ export default function Profile() {
   return (
     <div className="app-container">
       {/* Enhanced Header */}
-      <header className="header-primary px-4 py-4 sticky top-0 z-50 border-b border-white/20">
+      <header className="header-primary px-4 py-2 sticky top-0 z-50 border-b border-white/20">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
             {!isOwnProfile && (
@@ -90,9 +90,12 @@ export default function Profile() {
               </Button>
             )}
             <div>
-              <h1 className="text-white text-2xl text-chunky text-glow-pink">
-                {isOwnProfile ? "your profile" : "profile"}
-              </h1>
+              <div className="flex items-center space-x-2">
+                <img src="/fit.png" alt="Fit Logo" className="w-8 h-8" />
+                <h1 className="text-white text-2xl text-chunky text-glow-pink">
+                  {isOwnProfile ? "your profile" : "profile"}
+                </h1>
+              </div>
               <p className="text-white/70 text-xs font-cyber tracking-wider">STYLE ARCHIVE</p>
             </div>
           </div>

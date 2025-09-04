@@ -17,10 +17,12 @@ export default function Landing() {
 
           {/* Logo */}
           <div className="mb-8 relative z-10">
-            <div className="w-24 h-24 bg-primary rounded-3xl flex items-center justify-center mb-4 mx-auto shadow-lg">
-              <span className="text-white font-bold text-3xl font-display">✓</span>
+            <div className="flex items-center justify-center mb-4">
+              <img src="/fit.png" alt="Fit Logo" className="w-32 h-32 mr-4" />
+              <h1 className="text-5xl font-bold font-display text-foreground">
+                fit<span className="text-[#FCACD7]">check</span>
+              </h1>
             </div>
-            <h1 className="text-4xl font-bold font-display text-foreground mb-2">fit check</h1>
             <p className="text-lg text-muted-foreground font-medium">Build confidence in yourself and your outfit</p>
           </div>
 
