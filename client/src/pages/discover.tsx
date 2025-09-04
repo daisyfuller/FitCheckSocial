@@ -118,7 +118,7 @@ export default function Discover() {
         {/* Discover Feed */}
         <section className="p-4">
           <div className="flex items-center space-x-2 mb-4">
-            <Heart className="w-5 h-5 text-accent" />
+            <Heart className="w-5 h-5 text-[hsl(var(--navy-blue))]" />
             <h2 className="font-bold text-lg text-chunky">For You</h2>
           </div>
           

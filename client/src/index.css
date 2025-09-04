@@ -18,7 +18,7 @@
   --popover-foreground: hsl(0, 0%, 3.9%);
   
   /* Basic Colors */
-  --primary: hsl(0, 0%, 9%);
+  --primary: hsl(330, 100%, 60%);
   --primary-foreground: hsl(0, 0%, 98%);
   
   --secondary: hsl(0, 0%, 96.1%);
@@ -43,7 +43,7 @@
   /* Borders and Inputs */
   --border: hsl(0, 0%, 89.8%);
   --input: hsl(0, 0%, 89.8%);
-  --ring: hsl(0, 0%, 3.9%);
+  --ring: hsl(220, 100%, 20%);
   
   /* Accent Colors */
   --baby-pink: hsl(330, 100%, 60%);
