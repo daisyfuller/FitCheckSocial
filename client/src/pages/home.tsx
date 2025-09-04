@@ -58,8 +58,9 @@ export default function Home() {
       {/* Enhanced Header */}
       <header className="bg-background px-4 py-3 sticky top-0 z-50 border-b">
         <div className="flex items-center justify-between">
-          <div className="flex items-center">
-            <h1 className="text-2xl font-bold tracking-tight">
+          <div className="flex items-center space-x-2">
+            <img src="/fit.png" alt="Fit Logo" className="w-6 h-6" />
+            <h1 className="text-2xl font-bold tracking-tight text-chunky">
               fit<span className="text-[hsl(var(--baby-pink))]">check</span>
             </h1>
           </div>
@@ -105,7 +106,7 @@ export default function Home() {
                   fit<span className="text-[hsl(var(--baby-pink))]">check</span>
                 </div>
               </div>
-              <h3 className="text-2xl font-bold mb-3 tracking-tight">no fits yet!</h3>
+              <h3 className="text-2xl font-bold mb-3 tracking-tight text-chunky">no fits yet!</h3>
               <p className="text-muted-foreground mb-6 max-w-sm mx-auto">
                 be the first to share your style and inspire the community
               </p>

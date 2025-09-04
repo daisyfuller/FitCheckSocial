@@ -17,12 +17,12 @@ export default function Friends() {
   return (
     <div className="app-container">
       {/* Header */}
-      <header className="bg-primary px-4 py-3 sticky top-0 z-50">
+      <header className="bg-background px-4 py-3 sticky top-0 z-50 border-b">
         <div className="flex items-center space-x-2">
-          <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
-            <span className="text-[hsl(var(--baby-pink))] font-bold text-lg font-display">✓</span>
-          </div>
-          <h1 className="text-white font-bold text-xl font-display">Friends</h1>
+          <img src="/fit.png" alt="Fit Logo" className="w-6 h-6" />
+          <h1 className="text-2xl font-bold tracking-tight text-chunky">
+            fit<span className="text-[hsl(var(--baby-pink))]">check</span>
+          </h1>
         </div>
       </header>
 
@@ -46,7 +46,7 @@ export default function Friends() {
         <section className="p-4 border-b border-border">
           <div className="flex items-center space-x-2 mb-4">
             <Users className="w-5 h-5 text-primary" />
-            <h2 className="font-bold text-lg font-display">Connections</h2>
+            <h2 className="font-bold text-lg text-chunky">Connections</h2>
             <span className="text-sm text-muted-foreground">(0)</span>
           </div>
 
@@ -55,7 +55,7 @@ export default function Friends() {
               <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
                 <Users className="w-8 h-8 text-muted-foreground" />
               </div>
-              <h3 className="font-bold text-lg font-display mb-2">No friends yet!</h3>
+              <h3 className="font-bold text-lg text-chunky mb-2">No friends yet!</h3>
               <p className="text-muted-foreground text-sm">
                 Start connecting with other fashion enthusiasts
               </p>
@@ -70,7 +70,7 @@ export default function Friends() {
                   </Avatar>
                   
                   <div className="flex-1">
-                    <h3 className="font-semibold font-display">{friend.username}</h3>
+                    <h3 className="font-semibold text-chunky">{friend.username}</h3>
                     <p className="text-sm text-muted-foreground">{friend.followers} followers</p>
                   </div>
 
@@ -102,7 +102,7 @@ export default function Friends() {
         <section className="p-4">
           <div className="flex items-center space-x-2 mb-4">
             <UserPlus className="w-5 h-5 text-secondary" />
-            <h2 className="font-bold text-lg font-display">Suggested for You</h2>
+            <h2 className="font-bold text-lg text-chunky">Suggested for You</h2>
           </div>
 
           {suggestions.length === 0 ? (
@@ -110,7 +110,7 @@ export default function Friends() {
               <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
                 <UserPlus className="w-8 h-8 text-muted-foreground" />
               </div>
-              <h3 className="font-bold text-lg font-display mb-2">No suggestions yet!</h3>
+              <h3 className="font-bold text-lg text-chunky mb-2">No suggestions yet!</h3>
               <p className="text-muted-foreground text-sm mb-4">
                 Follow more users to get personalized suggestions
               </p>
@@ -132,7 +132,7 @@ export default function Friends() {
                   </Avatar>
                   
                   <div className="flex-1">
-                    <h3 className="font-semibold font-display">{suggestion.username}</h3>
+                    <h3 className="font-semibold text-chunky">{suggestion.username}</h3>
                     <p className="text-sm text-muted-foreground">
                       {suggestion.followers} followers • {suggestion.mutualFriends} mutual friends
                     </p>

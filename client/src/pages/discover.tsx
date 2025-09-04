@@ -37,7 +37,8 @@ export default function Discover() {
     <div className="app-container">
       {/* Enhanced Header */}
       <header className="header-primary px-4 py-4 sticky top-0 z-50 border-b border-white/20">
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center space-x-2">
+          <img src="/fit.png" alt="Fit Logo" className="w-6 h-6" />
           <div>
             <h1 className="text-white text-2xl text-chunky text-glow-pink">discover</h1>
             <p className="text-white/70 text-xs font-cyber tracking-wider">STYLE EXPLORER</p>
@@ -91,7 +92,7 @@ export default function Discover() {
         <section className="p-4 bg-white border-b border-border">
           <div className="flex items-center space-x-2 mb-3">
             <Sparkles className="w-5 h-5 text-secondary" />
-            <h2 className="font-bold text-lg font-display">Color Inspiration</h2>
+            <h2 className="font-bold text-lg text-chunky">Color Inspiration</h2>
           </div>
           <div className="grid grid-cols-2 gap-3">
             {colorPalettes.map((palette, index) => (
@@ -100,7 +101,7 @@ export default function Discover() {
                 className="bg-muted/30 rounded-lg p-3 cursor-pointer hover:bg-muted/50 transition-colors"
                 data-testid={`palette-${index}`}
               >
-                <h3 className="font-semibold text-sm mb-2">{palette.name}</h3>
+                <h3 className="font-semibold text-sm mb-2 text-chunky">{palette.name}</h3>
                 <div className="flex space-x-1">
                   {palette.colors.map((color, colorIndex) => (
                     <div
@@ -119,7 +120,7 @@ export default function Discover() {
         <section className="p-4">
           <div className="flex items-center space-x-2 mb-4">
             <Heart className="w-5 h-5 text-accent" />
-            <h2 className="font-bold text-lg font-display">For You</h2>
+            <h2 className="font-bold text-lg text-chunky">For You</h2>
           </div>
           
           {postsLoading ? (
@@ -137,7 +138,7 @@ export default function Discover() {
               <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
                 <Search className="w-8 h-8 text-muted-foreground" />
               </div>
-              <h3 className="font-bold text-lg font-display mb-2">No posts found</h3>
+              <h3 className="font-bold text-lg text-chunky mb-2">No posts found</h3>
               <p className="text-muted-foreground text-sm">
                 Be the first to share your style!
               </p>
