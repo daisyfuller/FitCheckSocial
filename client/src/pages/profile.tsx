@@ -149,8 +149,6 @@ export default function Profile() {
             </div>
           ) : posts?.length === 0 ? (
             <div className="text-center py-12">
-              <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
-              </div>
               <h3 className="font-bold text-lg font-display mb-2">
                 {isOwnProfile ? "No fits shared yet!" : "No posts yet"}
               </h3>
