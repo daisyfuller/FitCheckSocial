@@ -18,7 +18,7 @@ export default function Landing() {
           {/* Logo */}
           <div className="mb-8 relative z-10">
             <div className="flex items-center justify-center mb-4">
-              <img src="/fit.png" alt="Fit Logo" className="w-32 h-32 mr-4" />
+              <img src="/fit.png" alt="Fit Logo" className="w-36 h-36 -mr-3" />
               <h1 className="text-5xl font-bold font-display text-foreground">
                 fit<span className="text-[#FCACD7]">check</span>
               </h1>

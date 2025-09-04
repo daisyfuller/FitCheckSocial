@@ -90,8 +90,8 @@ export default function Profile() {
               </Button>
             )}
             <div>
-              <div className="flex items-center space-x-2">
-                <img src="/fit.png" alt="Fit Logo" className="w-8 h-8" />
+              <div className="flex items-center">
+                <img src="/fit.png" alt="Fit Logo" className="w-10 h-10 -mr-1" />
                 <h1 className="text-white text-2xl text-chunky text-glow-pink">
                   {isOwnProfile ? "your profile" : "profile"}
                 </h1>

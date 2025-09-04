@@ -85,7 +85,7 @@ export default function Home() {
         <div className="min-h-screen flex items-center justify-center">
           <div className="text-center">
             <div className="flex items-center justify-center mb-4">
-              <img src="/fit.png" alt="Fit Logo" className="w-16 h-16 mr-3" />
+              <img src="/fit.png" alt="Fit Logo" className="w-20 h-20 -mr-1" />
               <div className="text-4xl font-bold">
                 fit<span className="text-[#FCACD7]">check</span>
               </div>
@@ -107,8 +107,8 @@ export default function Home() {
       {/* Enhanced Header */}
       <header className="bg-background px-4 py-2 sticky top-0 z-50 border-b">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <img src="/fit.png" alt="Fit Logo" className="w-[75px] h-[75px]" />
+          <div className="flex items-center">
+            <img src="/fit.png" alt="Fit Logo" className="w-[85px] h-[85px] -mr-2" />
             <h1 className="text-3xl font-bold tracking-tight text-chunky">
               fit<span className="text-[#FCACD7]">check</span>
             </h1>
@@ -151,7 +151,7 @@ export default function Home() {
           ) : Array.isArray(posts) && posts.length === 0 ? (
             <div className="text-center py-16">
               <div className="mx-auto mb-6 flex items-center justify-center">
-                <img src="/fit.png" alt="Fit Logo" className="w-20 h-20 mr-3" />
+                <img src="/fit.png" alt="Fit Logo" className="w-24 h-24 -mr-1" />
                 <div className="text-3xl font-bold">
                   fit<span className="text-[#FCACD7]">check</span>
                 </div>
