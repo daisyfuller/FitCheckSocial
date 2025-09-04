@@ -135,9 +135,9 @@ export default function Home() {
       </header>
 
       {/* Main Content */}
-      <main className="pb-20">
+      <main className="pb-16">
         {/* Feed */}
-        <section className="p-4">
+        <section className="px-4 pt-1 pb-4">
           {postsLoading ? (
             <div className="grid grid-cols-2 gap-4">
               {Array.from({ length: 6 }).map((_, i) => (
@@ -149,7 +149,7 @@ export default function Home() {
               ))}
             </div>
           ) : Array.isArray(posts) && posts.length === 0 ? (
-            <div className="text-center py-4">
+            <div className="text-center pt-1 pb-4">
               <div className="mx-auto -mb-2 flex flex-col items-center justify-center">
                 <img src="/fit.png" alt="Fit Logo" className="w-[480px] h-[480px]" />
               </div>
