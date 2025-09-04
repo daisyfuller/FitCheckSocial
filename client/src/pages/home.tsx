@@ -101,7 +101,7 @@ export default function Home() {
             </div>
           ) : Array.isArray(posts) && posts.length === 0 ? (
             <div className="text-center py-16">
-              <div className="mx-auto mb-6 w-16 h-16 rounded-full bg-muted flex items-center justify-center">
+              <div className="mx-auto mb-6 w-16 h-16 rounded-full bg-[#FCACD7] flex items-center justify-center">
                 <div className="text-2xl font-bold">
                   fit<span className="text-[hsl(var(--baby-pink))]">check</span>
                 </div>
