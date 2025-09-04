@@ -1,23 +1,69 @@
 import { useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { isUnauthorizedError } from "@/lib/authUtils";
+import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
-import { Bell, Send } from "lucide-react";
+import { Bell, Send, Camera } from "lucide-react";
 import MasonryGrid from "@/components/ui/masonry-grid";
 import OutfitPost from "@/components/outfit-post";
 import BottomNavigation from "@/components/bottom-navigation";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ObjectUploader } from "@/components/ObjectUploader";
 
 export default function Home() {
   const { toast } = useToast();
   const { user, isLoading: authLoading } = useAuth();
+  const queryClient = useQueryClient();
 
   const { data: posts, isLoading: postsLoading } = useQuery({
     queryKey: ["/api/posts/feed"],
     retry: false,
   });
+
+  const createPostMutation = useMutation({
+    mutationFn: async (postData: any) => {
+      return apiRequest("/api/posts", {
+        method: "POST",
+        body: JSON.stringify(postData),
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/posts/feed"] });
+      toast({
+        title: "Success!",
+        description: "Your outfit has been shared",
+      });
+    },
+    onError: (error) => {
+      if (isUnauthorizedError(error)) {
+        toast({
+          title: "Unauthorized",
+          description: "You are logged out. Logging in again...",
+          variant: "destructive",
+        });
+        setTimeout(() => {
+          window.location.href = "/api/login";
+        }, 500);
+        return;
+      }
+      toast({
+        title: "Error",
+        description: "Failed to share your outfit",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleUploadComplete = async (objectPath: string) => {
+    // Create the post with the uploaded image
+    createPostMutation.mutate({
+      imageUrl: objectPath,
+      caption: "Check out my fit! 💫",
+      timeOfDay: "afternoon"
+    });
+  };
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -110,12 +156,13 @@ export default function Home() {
               <p className="text-muted-foreground mb-6 max-w-sm mx-auto">
                 be the first to share your style and inspire the community
               </p>
-              <Button 
-                className="bg-[#FCACD7] text-white font-semibold px-8 py-3 hover:bg-[#FCACD7]/90"
-                data-testid="button-create-first-post"
+              <ObjectUploader
+                onComplete={handleUploadComplete}
+                buttonClassName="bg-[#FCACD7] text-white font-semibold px-8 py-3 hover:bg-[#FCACD7]/90"
               >
+                <Camera className="w-5 h-5 mr-2" />
                 share your first fit
-              </Button>
+              </ObjectUploader>
             </div>
           ) : Array.isArray(posts) ? (
             <MasonryGrid>
