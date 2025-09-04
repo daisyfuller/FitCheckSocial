@@ -46,7 +46,7 @@ export default function Friends() {
         <section className="p-4 border-b border-border">
           <div className="flex items-center space-x-2 mb-4">
             <Users className="w-5 h-5 text-primary" />
-            <h2 className="font-bold text-lg font-display">Your Friends</h2>
+            <h2 className="font-bold text-lg font-display">Connections</h2>
             <span className="text-sm text-muted-foreground">(0)</span>
           </div>
 
