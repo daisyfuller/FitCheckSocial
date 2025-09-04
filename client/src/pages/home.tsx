@@ -117,7 +117,7 @@ export default function Home() {
               className="hover:bg-muted rounded-lg"
               data-testid="button-notifications"
             >
-              <Bell className="w-5 h-5 text-[#1E40AF]" />
+              <Bell className="w-5 h-5 text-[hsl(var(--baby-pink))]" />
             </Button>
             <Button
               variant="ghost"
@@ -125,7 +125,7 @@ export default function Home() {
               className="hover:bg-muted rounded-lg"
               data-testid="button-messages"
             >
-              <Send className="w-5 h-5 text-[#1E40AF]" />
+              <Send className="w-5 h-5 text-[hsl(var(--navy-blue))]" />
             </Button>
           </div>
         </div>
