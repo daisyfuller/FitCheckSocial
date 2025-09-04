@@ -150,7 +150,7 @@ export default function Home() {
             </div>
           ) : Array.isArray(posts) && posts.length === 0 ? (
             <div className="text-center py-16">
-              <div className="mx-auto mb-2 flex flex-col items-center justify-center">
+              <div className="mx-auto mb-1 flex flex-col items-center justify-center">
                 <img src="/fit.png" alt="Fit Logo" className="w-[320px] h-[320px]" />
               </div>
               <h3 className="text-2xl font-bold mb-3 tracking-tight text-chunky">no fits yet!</h3>
