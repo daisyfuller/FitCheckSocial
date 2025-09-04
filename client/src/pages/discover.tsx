@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Search, TrendingUp, Sparkles, Heart } from "lucide-react";
-import FitLogo from "@/components/fit-logo";
 import MasonryGrid from "@/components/ui/masonry-grid";
 import OutfitPost from "@/components/outfit-post";
 import BottomNavigation from "@/components/bottom-navigation";
@@ -39,7 +38,6 @@ export default function Discover() {
       {/* Enhanced Header */}
       <header className="header-primary px-4 py-4 sticky top-0 z-50 border-b border-white/20">
         <div className="flex items-center space-x-3">
-          <FitLogo size="sm" className="w-8 h-8" />
           <div>
             <h1 className="text-white text-2xl text-chunky text-glow-pink">discover</h1>
             <p className="text-white/70 text-xs font-cyber tracking-wider">STYLE EXPLORER</p>
