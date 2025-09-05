@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Search, TrendingUp, Sparkles, Heart } from "lucide-react";
 import MasonryGrid from "@/components/ui/masonry-grid";
-import OutfitPost from "@/components/outfit-post";
+import OutfitPostSimple from "@/components/outfit-post-simple";
 import BottomNavigation from "@/components/bottom-navigation";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -172,7 +172,7 @@ export default function Discover() {
           ) : (
             <MasonryGrid>
               {filteredPosts?.map((post: any) => (
-                <OutfitPost key={post.id} post={post} />
+                <OutfitPostSimple key={post.id} post={post} />
               ))}
             </MasonryGrid>
           )}

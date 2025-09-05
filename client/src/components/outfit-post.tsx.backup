@@ -144,20 +144,19 @@ export default function OutfitPost({ post }: OutfitPostProps) {
 
   // Full-screen style post
   return (
-    <>
     <div className="relative w-full h-screen overflow-hidden group cursor-pointer">
-      <div className="relative w-full h-full">
-        {/* User profile overlay at top */}
-        <div className="absolute top-3 left-3 z-10 flex items-center gap-2 bg-black/20 backdrop-blur-sm rounded-full px-3 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <img 
-            src={post.user?.profileImageUrl || `https://images.unsplash.com/photo-1494790108755-2616b612b586?w=32`}
-            alt={post.user?.username || 'User'}
-            className="w-6 h-6 rounded-full object-cover border border-white/50"
-          />
-          <span className="text-white text-sm font-medium">{post.user?.username || 'Unknown'}</span>
-        </div>
+        <div className="relative w-full h-full">
+          {/* User profile overlay at top */}
+          <div className="absolute top-3 left-3 z-10 flex items-center gap-2 bg-black/20 backdrop-blur-sm rounded-full px-3 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <img 
+              src={post.user?.profileImageUrl || `https://images.unsplash.com/photo-1494790108755-2616b612b586?w=32`}
+              alt={post.user?.username || 'User'}
+              className="w-6 h-6 rounded-full object-cover border border-white/50"
+            />
+            <span className="text-white text-sm font-medium">{post.user?.username || 'Unknown'}</span>
+          </div>
 
-        <img 
+          <img 
           src={post.imageUrl} 
           alt={post.caption || "Outfit post"} 
           className="w-full h-full object-cover cursor-pointer select-none"
@@ -243,7 +242,7 @@ export default function OutfitPost({ post }: OutfitPostProps) {
             )} 
           />
         </Button>
-      </div>
+        </div>
       
       {/* Full-screen bottom overlay with caption and controls */
       <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 pb-8 text-white">
@@ -355,49 +354,13 @@ export default function OutfitPost({ post }: OutfitPostProps) {
           )}
         </div>
 
-        {/* Comments Section */}
+        {/* Comments Section - Simplified for debugging */}
         {showComments && (
           <div className="mt-4 pt-3 border-t border-white/20">
-            <div className="space-y-2 max-h-32 overflow-y-auto">
-              {/* Mock comments for demonstration */}
-              <div className="flex space-x-2 text-sm">
-                <span className="font-semibold text-white">sarah_styles:</span>
-                <span className="text-gray-300">Love this look! 😍</span>
-              </div>
-              <div className="flex space-x-2 text-sm">
-                <span className="font-semibold text-white">fashion_queen:</span>
-                <span className="text-gray-300">Where did you get that top?</span>
-              </div>
-            </div>
-            <div className="mt-3 flex space-x-2">
-              <input 
-                type="text" 
-                placeholder="Add a comment..."
-                className="flex-1 text-sm bg-white/10 border border-white/20 rounded-full px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder:text-gray-300 text-white"
-              />
-              <Button variant="ghost" size="sm" className="text-blue-400 text-sm font-medium px-4 py-2 hover:bg-white/20 rounded-full">
-                Post
-              </Button>
-            </div>
+            <p className="text-white text-sm">Comments section</p>
           </div>
         )}
       </div>
     </div>
-      
-      {/* Brand Tag Modal */}
-      <BrandTagModal 
-        isOpen={showBrandModal}
-        onClose={() => setShowBrandModal(false)}
-        brandName={selectedBrand || undefined}
-      />
-      
-      {/* Brand Tagger */}
-      <BrandTagger 
-        isOpen={showBrandTagger}
-        onClose={() => setShowBrandTagger(false)}
-        postId={post.id}
-        imageUrl={post.imageUrl}
-      />
-    </>
   );
 }

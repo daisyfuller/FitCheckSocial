@@ -6,7 +6,7 @@ import { useParams } from "wouter";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import UserProfileSection from "@/components/user-profile-section";
 import MasonryGrid from "@/components/ui/masonry-grid";
-import OutfitPost from "@/components/outfit-post";
+import OutfitPostSimple from "@/components/outfit-post-simple";
 import BottomNavigation from "@/components/bottom-navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
@@ -173,7 +173,7 @@ export default function Profile() {
           ) : (
             <MasonryGrid>
               {Array.isArray(posts) ? posts.map((post: any) => (
-                <OutfitPost key={post.id} post={post} />
+                <OutfitPostSimple key={post.id} post={post} />
               )) : null}
             </MasonryGrid>
           )}

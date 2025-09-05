@@ -7,7 +7,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Bell, Send, Camera } from "lucide-react";
 import MasonryGrid from "@/components/ui/masonry-grid";
-import OutfitPost from "@/components/outfit-post";
+import OutfitPostSimple from "@/components/outfit-post-simple";
 import BottomNavigation from "@/components/bottom-navigation";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ObjectUploader } from "@/components/ObjectUploader";
@@ -183,7 +183,7 @@ export default function Home() {
           ) : Array.isArray(posts) ? (
             <div className="space-y-0">
               {posts.map((post: any) => (
-                <OutfitPost key={post.id} post={post} />
+                <OutfitPostSimple key={post.id} post={post} />
               ))}
             </div>
           ) : null}
