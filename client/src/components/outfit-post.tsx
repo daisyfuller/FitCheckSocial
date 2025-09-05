@@ -1,11 +1,13 @@
-import { useState, useRef } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Heart, MessageCircle, Sun, Moon, Bookmark, MoreHorizontal } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
+import { Heart, MessageCircle, Sun, Moon, Bookmark, MoreHorizontal, ShoppingCart, Shirt } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { apiRequest } from "@/lib/queryClient";
 import { cn } from "@/lib/utils";
+import BrandTagModal from "@/components/brand-tag-modal";
+import BrandTagger from "@/components/brand-tagger";
 
 interface OutfitPostProps {
   post: {
@@ -29,11 +31,21 @@ interface OutfitPostProps {
 export default function OutfitPost({ post }: OutfitPostProps) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
+
+  // Fetch brand tags for this post
+  const { data: brandTags, isLoading: brandTagsLoading } = useQuery({
+    queryKey: [`/api/posts/${post.id}/brand-tags`],
+    retry: false,
+  });
   const [isLiked, setIsLiked] = useState(post.isLiked);
   const [likeCount, setLikeCount] = useState(post.likeCount);
   const [isSaved, setIsSaved] = useState(post.isSaved || false);
   const [showComments, setShowComments] = useState(false);
   const [showHeartAnimation, setShowHeartAnimation] = useState(false);
+  const [showBrandModal, setShowBrandModal] = useState(false);
+  const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
+  const [showBrandTags, setShowBrandTags] = useState(false);
+  const [showBrandTagger, setShowBrandTagger] = useState(false);
   const lastTapRef = useRef<number>(0);
   const tapTimeoutRef = useRef<NodeJS.Timeout>();
 
@@ -177,6 +189,43 @@ export default function OutfitPost({ post }: OutfitPostProps) {
           )}
         </div>
 
+        {/* Brand Tags Indicator */}
+        {Array.isArray(brandTags) && brandTags.length > 0 && (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="absolute bottom-3 left-3 h-auto p-2 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 rounded-full backdrop-blur-sm shadow-lg text-white opacity-90 hover:opacity-100 transition-all duration-300"
+            onClick={() => setShowBrandTags(!showBrandTags)}
+            data-testid={`button-brand-tags-${post.id}`}
+          >
+            <ShoppingCart className="w-4 h-4" />
+            <span className="ml-1 text-xs font-semibold">{brandTags.length}</span>
+          </Button>
+        )}
+
+        {/* Brand Tags Display */}
+        {showBrandTags && Array.isArray(brandTags) && brandTags.map((tag: any) => (
+          <div
+            key={tag.id}
+            className="absolute bg-white/95 backdrop-blur-sm rounded-lg px-2 py-1 shadow-lg cursor-pointer hover:bg-white transition-all duration-200 border border-gray-200"
+            style={{
+              left: `${tag.xPosition}%`,
+              top: `${tag.yPosition}%`,
+              transform: 'translate(-50%, -50%)'
+            }}
+            onClick={() => {
+              setSelectedBrand(tag.brand.name);
+              setShowBrandModal(true);
+            }}
+            data-testid={`brand-tag-${tag.id}`}
+          >
+            <div className="flex items-center gap-1">
+              <Shirt className="w-3 h-3 text-purple-600" />
+              <span className="text-xs font-medium text-gray-800">{tag.brand.name}</span>
+            </div>
+          </div>
+        ))}
+
         {/* Save Button */}
         <Button
           variant="ghost"
@@ -246,6 +295,31 @@ export default function OutfitPost({ post }: OutfitPostProps) {
               <MessageCircle className="w-5 h-5 text-gray-400 hover:text-blue-400 transition-colors" />
             </Button>
             
+            {/* Brand Shopping Button */}
+            {Array.isArray(brandTags) && brandTags.length > 0 && (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="h-auto p-1.5 hover:bg-purple-100 rounded-full transition-colors"
+                onClick={() => setShowBrandTags(!showBrandTags)}
+                data-testid={`button-shop-brands-${post.id}`}
+              >
+                <ShoppingCart className="w-5 h-5 text-purple-600 hover:text-purple-700 transition-colors" />
+              </Button>
+            )}
+            
+            {/* Tag Brands Button */}
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-auto p-1.5 hover:bg-orange-100 rounded-full transition-colors"
+              onClick={() => setShowBrandTagger(true)}
+              data-testid={`button-add-brands-${post.id}`}
+              title="Tag brands"
+            >
+              <Shirt className="w-5 h-5 text-orange-600 hover:text-orange-700 transition-colors" />
+            </Button>
+            
             <Button
               variant="ghost"
               size="sm"
@@ -257,9 +331,9 @@ export default function OutfitPost({ post }: OutfitPostProps) {
           </div>
         </div>
         
-        {/* Like and comment counts */}
-        {(likeCount > 0 || post.commentCount > 0) && (
-          <div className="flex items-center gap-4 mt-3 text-sm text-gray-600">
+        {/* Like, comment counts, and brand info */}
+        <div className="flex items-center justify-between mt-3">
+          <div className="flex items-center gap-4 text-sm text-gray-600">
             {likeCount > 0 && (
               <span data-testid={`text-likes-${post.id}`}>
                 <strong>{likeCount}</strong> {likeCount === 1 ? 'like' : 'likes'}
@@ -271,7 +345,14 @@ export default function OutfitPost({ post }: OutfitPostProps) {
               </span>
             )}
           </div>
-        )}
+          
+          {Array.isArray(brandTags) && brandTags.length > 0 && (
+            <div className="flex items-center gap-1 text-xs text-purple-600">
+              <Shirt className="w-3 h-3" />
+              <span className="font-medium">{brandTags.length} {brandTags.length === 1 ? 'brand' : 'brands'}</span>
+            </div>
+          )}
+        </div>
 
         {/* Comments Section */}
         {showComments && (
@@ -300,6 +381,21 @@ export default function OutfitPost({ post }: OutfitPostProps) {
           </div>
         )}
       </div>
+      
+      {/* Brand Tag Modal */}
+      <BrandTagModal 
+        isOpen={showBrandModal}
+        onClose={() => setShowBrandModal(false)}
+        brandName={selectedBrand || undefined}
+      />
+      
+      {/* Brand Tagger */}
+      <BrandTagger 
+        isOpen={showBrandTagger}
+        onClose={() => setShowBrandTagger(false)}
+        postId={post.id}
+        imageUrl={post.imageUrl}
+      />
     </div>
   );
 }
