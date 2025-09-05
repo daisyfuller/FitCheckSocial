@@ -142,10 +142,11 @@ export default function OutfitPost({ post }: OutfitPostProps) {
     return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
   };
 
-  // Pinterest-style card with rounded corners and shadow
+  // Full-screen style post
   return (
-    <div className="pinterest-card group cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
-      <div className="relative overflow-hidden rounded-2xl bg-white shadow-md">
+    <>
+    <div className="relative w-full h-screen overflow-hidden group cursor-pointer">
+      <div className="relative w-full h-full">
         {/* User profile overlay at top */}
         <div className="absolute top-3 left-3 z-10 flex items-center gap-2 bg-black/20 backdrop-blur-sm rounded-full px-3 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           <img 
@@ -159,7 +160,7 @@ export default function OutfitPost({ post }: OutfitPostProps) {
         <img 
           src={post.imageUrl} 
           alt={post.caption || "Outfit post"} 
-          className="w-full h-auto object-cover cursor-pointer select-none"
+          className="w-full h-full object-cover cursor-pointer select-none"
           onClick={handleImageTap}
           data-testid={`img-post-${post.id}`}
         />
@@ -244,12 +245,12 @@ export default function OutfitPost({ post }: OutfitPostProps) {
         </Button>
       </div>
       
-      {/* Pinterest-style bottom section */}
-      <div className="p-4">
+      {/* Full-screen bottom overlay with caption and controls */
+      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 pb-8 text-white">
 
         {/* Caption */}
         {post.caption && (
-          <p className="text-sm mb-4 leading-relaxed text-gray-700 font-medium" data-testid={`text-caption-${post.id}`}>
+          <p className="text-sm mb-4 leading-relaxed text-white font-medium" data-testid={`text-caption-${post.id}`}>
             {post.caption}
           </p>
         )}
@@ -263,8 +264,8 @@ export default function OutfitPost({ post }: OutfitPostProps) {
               className="w-8 h-8 rounded-full object-cover ring-2 ring-white shadow-sm"
             />
             <div>
-              <p className="text-sm font-bold text-gray-900">{post.user?.username || 'Unknown'}</p>
-              <p className="text-xs text-gray-500">{formatDate(post.createdAt)}</p>
+              <p className="text-sm font-bold text-white">{post.user?.username || 'Unknown'}</p>
+              <p className="text-xs text-gray-300">{formatDate(post.createdAt)}</p>
             </div>
           </div>
           
@@ -272,7 +273,7 @@ export default function OutfitPost({ post }: OutfitPostProps) {
             <Button
               variant="ghost"
               size="sm"
-              className="h-auto p-1.5 hover:bg-gray-100 rounded-full transition-colors"
+              className="h-auto p-1.5 hover:bg-white/20 rounded-full transition-colors"
               onClick={() => likeMutation.mutate()}
               disabled={likeMutation.isPending}
               data-testid={`button-like-${post.id}`}
@@ -280,7 +281,7 @@ export default function OutfitPost({ post }: OutfitPostProps) {
               <Heart 
                 className={cn(
                   "w-5 h-5 transition-all duration-200",
-                  isLiked ? "fill-red-500 text-red-500" : "text-gray-400 hover:text-red-400"
+                  isLiked ? "fill-red-500 text-red-500" : "text-white hover:text-red-400"
                 )} 
               />
             </Button>
@@ -288,11 +289,11 @@ export default function OutfitPost({ post }: OutfitPostProps) {
             <Button
               variant="ghost"
               size="sm"
-              className="h-auto p-1.5 hover:bg-gray-100 rounded-full transition-colors"
+              className="h-auto p-1.5 hover:bg-white/20 rounded-full transition-colors"
               onClick={() => setShowComments(!showComments)}
               data-testid={`button-comment-${post.id}`}
             >
-              <MessageCircle className="w-5 h-5 text-gray-400 hover:text-blue-400 transition-colors" />
+              <MessageCircle className="w-5 h-5 text-white hover:text-blue-400 transition-colors" />
             </Button>
             
             {/* Brand Shopping Button */}
@@ -300,7 +301,7 @@ export default function OutfitPost({ post }: OutfitPostProps) {
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-auto p-1.5 hover:bg-purple-100 rounded-full transition-colors"
+                className="h-auto p-1.5 hover:bg-white/20 rounded-full transition-colors"
                 onClick={() => setShowBrandTags(!showBrandTags)}
                 data-testid={`button-shop-brands-${post.id}`}
               >
@@ -312,12 +313,12 @@ export default function OutfitPost({ post }: OutfitPostProps) {
             <Button
               variant="ghost"
               size="sm"
-              className="h-auto p-1.5 hover:bg-orange-100 rounded-full transition-colors"
+              className="h-auto p-1.5 hover:bg-white/20 rounded-full transition-colors"
               onClick={() => setShowBrandTagger(true)}
               data-testid={`button-add-brands-${post.id}`}
               title="Tag brands"
             >
-              <Shirt className="w-5 h-5 text-orange-600 hover:text-orange-700 transition-colors" />
+              <Shirt className="w-5 h-5 text-white hover:text-orange-400 transition-colors" />
             </Button>
             
             <Button
@@ -326,14 +327,14 @@ export default function OutfitPost({ post }: OutfitPostProps) {
               className="h-auto p-1"
               data-testid={`button-options-${post.id}`}
             >
-              <MoreHorizontal className="w-4 h-4 text-gray-400" />
+              <MoreHorizontal className="w-4 h-4 text-white" />
             </Button>
           </div>
         </div>
         
         {/* Like, comment counts, and brand info */}
         <div className="flex items-center justify-between mt-3">
-          <div className="flex items-center gap-4 text-sm text-gray-600">
+          <div className="flex items-center gap-4 text-sm text-gray-300">
             {likeCount > 0 && (
               <span data-testid={`text-likes-${post.id}`}>
                 <strong>{likeCount}</strong> {likeCount === 1 ? 'like' : 'likes'}
@@ -347,7 +348,7 @@ export default function OutfitPost({ post }: OutfitPostProps) {
           </div>
           
           {Array.isArray(brandTags) && brandTags.length > 0 && (
-            <div className="flex items-center gap-1 text-xs text-purple-600">
+            <div className="flex items-center gap-1 text-xs text-white">
               <Shirt className="w-3 h-3" />
               <span className="font-medium">{brandTags.length} {brandTags.length === 1 ? 'brand' : 'brands'}</span>
             </div>
@@ -356,31 +357,32 @@ export default function OutfitPost({ post }: OutfitPostProps) {
 
         {/* Comments Section */}
         {showComments && (
-          <div className="mt-4 pt-3 border-t border-gray-100">
+          <div className="mt-4 pt-3 border-t border-white/20">
             <div className="space-y-2 max-h-32 overflow-y-auto">
               {/* Mock comments for demonstration */}
               <div className="flex space-x-2 text-sm">
-                <span className="font-semibold text-gray-900">sarah_styles:</span>
-                <span className="text-gray-700">Love this look! 😍</span>
+                <span className="font-semibold text-white">sarah_styles:</span>
+                <span className="text-gray-300">Love this look! 😍</span>
               </div>
               <div className="flex space-x-2 text-sm">
-                <span className="font-semibold text-gray-900">fashion_queen:</span>
-                <span className="text-gray-700">Where did you get that top?</span>
+                <span className="font-semibold text-white">fashion_queen:</span>
+                <span className="text-gray-300">Where did you get that top?</span>
               </div>
             </div>
             <div className="mt-3 flex space-x-2">
               <input 
                 type="text" 
                 placeholder="Add a comment..."
-                className="flex-1 text-sm bg-gray-50 border border-gray-200 rounded-full px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder:text-gray-400"
+                className="flex-1 text-sm bg-white/10 border border-white/20 rounded-full px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder:text-gray-300 text-white"
               />
-              <Button variant="ghost" size="sm" className="text-blue-500 text-sm font-medium px-4 py-2 hover:bg-blue-50 rounded-full">
+              <Button variant="ghost" size="sm" className="text-blue-400 text-sm font-medium px-4 py-2 hover:bg-white/20 rounded-full">
                 Post
               </Button>
             </div>
           </div>
         )}
       </div>
+    </div>
       
       {/* Brand Tag Modal */}
       <BrandTagModal 
@@ -396,6 +398,6 @@ export default function OutfitPost({ post }: OutfitPostProps) {
         postId={post.id}
         imageUrl={post.imageUrl}
       />
-    </div>
+    </>
   );
 }

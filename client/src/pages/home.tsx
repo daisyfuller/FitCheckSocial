@@ -181,11 +181,11 @@ export default function Home() {
               </div>
             </div>
           ) : Array.isArray(posts) ? (
-            <MasonryGrid>
+            <div className="space-y-0">
               {posts.map((post: any) => (
                 <OutfitPost key={post.id} post={post} />
               ))}
-            </MasonryGrid>
+            </div>
           ) : null}
         </section>
       </main>
