@@ -14,7 +14,7 @@ interface OutfitPostProps {
     caption?: string;
     timeOfDay: "day" | "night";
     createdAt: string;
-    user: {
+    user?: {
       id: string;
       username: string;
       profileImageUrl?: string;
@@ -130,9 +130,20 @@ export default function OutfitPost({ post }: OutfitPostProps) {
     return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
   };
 
+  // Pinterest-style card with rounded corners and shadow
   return (
-    <div className="masonry-item rounded-lg overflow-hidden shadow-sm border border-border" style={{backgroundColor: '#FFFEF8'}}>
-      <div className="relative">
+    <div className="pinterest-card group cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+      <div className="relative overflow-hidden rounded-2xl bg-white shadow-md">
+        {/* User profile overlay at top */}
+        <div className="absolute top-3 left-3 z-10 flex items-center gap-2 bg-black/20 backdrop-blur-sm rounded-full px-3 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <img 
+            src={post.user?.profileImageUrl || `https://images.unsplash.com/photo-1494790108755-2616b612b586?w=32`}
+            alt={post.user?.username || 'User'}
+            className="w-6 h-6 rounded-full object-cover border border-white/50"
+          />
+          <span className="text-white text-sm font-medium">{post.user?.username || 'Unknown'}</span>
+        </div>
+
         <img 
           src={post.imageUrl} 
           alt={post.caption || "Outfit post"} 
@@ -150,8 +161,8 @@ export default function OutfitPost({ post }: OutfitPostProps) {
         
         {/* Day/Night Badge */}
         <div className={cn(
-          "absolute top-2 left-2 px-2 py-1 rounded-full text-xs font-semibold flex items-center gap-1",
-          post.timeOfDay === "day" ? "day-badge" : "night-badge"
+          "absolute top-3 right-12 px-2 py-1 rounded-full text-xs font-semibold flex items-center gap-1 bg-white/90 backdrop-blur-sm shadow-sm",
+          post.timeOfDay === "day" ? "text-orange-600" : "text-indigo-600"
         )}>
           {post.timeOfDay === "day" ? (
             <>
@@ -170,7 +181,7 @@ export default function OutfitPost({ post }: OutfitPostProps) {
         <Button
           variant="ghost"
           size="sm"
-          className="absolute top-2 right-2 h-auto p-1.5 bg-black/20 hover:bg-black/40 rounded-full backdrop-blur-sm"
+          className="absolute top-3 right-3 h-auto p-2 bg-white/90 hover:bg-white rounded-full backdrop-blur-sm shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300"
           onClick={() => saveMutation.mutate()}
           disabled={saveMutation.isPending}
           data-testid={`button-save-${post.id}`}
@@ -178,107 +189,111 @@ export default function OutfitPost({ post }: OutfitPostProps) {
           <Bookmark 
             className={cn(
               "w-4 h-4 transition-colors",
-              isSaved ? "fill-white text-white" : "text-white"
+              isSaved ? "fill-red-500 text-red-500" : "text-gray-600"
             )} 
           />
         </Button>
       </div>
       
-      <div className="p-3">
-        {/* User Info */}
-        <div className="flex items-center space-x-2 mb-3">
-          <img 
-            src={post.user.profileImageUrl || `https://images.unsplash.com/photo-1494790108755-2616b612b586?w=40`}
-            alt={post.user.username}
-            className="w-8 h-8 rounded-full object-cover"
-          />
-          <div className="flex-1">
-            <p className="text-sm font-semibold text-chunky">{post.user.username}</p>
-            <p className="text-xs text-muted-foreground">{formatDate(post.createdAt)}</p>
-          </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-auto p-1"
-            data-testid={`button-options-${post.id}`}
-          >
-            <MoreHorizontal className="w-4 h-4 text-muted-foreground" />
-          </Button>
-        </div>
+      {/* Pinterest-style bottom section */}
+      <div className="p-4">
 
         {/* Caption */}
         {post.caption && (
-          <p className="text-sm mb-3 leading-relaxed" data-testid={`text-caption-${post.id}`}>
+          <p className="text-sm mb-4 leading-relaxed text-gray-700 font-medium" data-testid={`text-caption-${post.id}`}>
             {post.caption}
           </p>
         )}
 
-        {/* Action Buttons */}
+        {/* User info and actions row */}
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center gap-3">
+            <img 
+              src={post.user?.profileImageUrl || `https://images.unsplash.com/photo-1494790108755-2616b612b586?w=32`}
+              alt={post.user?.username || 'User'}
+              className="w-8 h-8 rounded-full object-cover ring-2 ring-white shadow-sm"
+            />
+            <div>
+              <p className="text-sm font-bold text-gray-900">{post.user?.username || 'Unknown'}</p>
+              <p className="text-xs text-gray-500">{formatDate(post.createdAt)}</p>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-3">
             <Button
               variant="ghost"
               size="sm"
-              className="h-auto p-0 hover:bg-transparent group"
+              className="h-auto p-1.5 hover:bg-gray-100 rounded-full transition-colors"
               onClick={() => likeMutation.mutate()}
               disabled={likeMutation.isPending}
               data-testid={`button-like-${post.id}`}
             >
-              <div className="flex items-center space-x-1">
-                <Heart 
-                  className={cn(
-                    "w-5 h-5 transition-all duration-200 group-hover:scale-110",
-                    isLiked ? "fill-[#FCACD7] text-[#FCACD7]" : "text-muted-foreground group-hover:text-[#FCACD7]"
-                  )} 
-                />
-                <span className="text-sm font-medium" data-testid={`text-likes-${post.id}`}>
-                  {likeCount}
-                </span>
-              </div>
+              <Heart 
+                className={cn(
+                  "w-5 h-5 transition-all duration-200",
+                  isLiked ? "fill-red-500 text-red-500" : "text-gray-400 hover:text-red-400"
+                )} 
+              />
             </Button>
             
             <Button
               variant="ghost"
               size="sm"
-              className="h-auto p-0 hover:bg-transparent group"
+              className="h-auto p-1.5 hover:bg-gray-100 rounded-full transition-colors"
               onClick={() => setShowComments(!showComments)}
               data-testid={`button-comment-${post.id}`}
             >
-              <div className="flex items-center space-x-1">
-                <MessageCircle className="w-5 h-5 transition-all duration-200 group-hover:scale-110 text-muted-foreground group-hover:text-blue-500" />
-                <span className="text-sm font-medium" data-testid={`text-comments-${post.id}`}>
-                  {post.commentCount}
-                </span>
-              </div>
+              <MessageCircle className="w-5 h-5 text-gray-400 hover:text-blue-400 transition-colors" />
+            </Button>
+            
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-auto p-1"
+              data-testid={`button-options-${post.id}`}
+            >
+              <MoreHorizontal className="w-4 h-4 text-gray-400" />
             </Button>
           </div>
-          
-          <div className="text-xs text-muted-foreground">
-            Double tap ❤️ to like
-          </div>
         </div>
+        
+        {/* Like and comment counts */}
+        {(likeCount > 0 || post.commentCount > 0) && (
+          <div className="flex items-center gap-4 mt-3 text-sm text-gray-600">
+            {likeCount > 0 && (
+              <span data-testid={`text-likes-${post.id}`}>
+                <strong>{likeCount}</strong> {likeCount === 1 ? 'like' : 'likes'}
+              </span>
+            )}
+            {post.commentCount > 0 && (
+              <span data-testid={`text-comments-${post.id}`}>
+                <strong>{post.commentCount}</strong> {post.commentCount === 1 ? 'comment' : 'comments'}
+              </span>
+            )}
+          </div>
+        )}
 
         {/* Comments Section */}
         {showComments && (
-          <div className="mt-3 pt-3 border-t border-border/50">
+          <div className="mt-4 pt-3 border-t border-gray-100">
             <div className="space-y-2 max-h-32 overflow-y-auto">
               {/* Mock comments for demonstration */}
               <div className="flex space-x-2 text-sm">
-                <span className="font-semibold text-chunky">sarah_styles:</span>
-                <span>Love this look! 😍</span>
+                <span className="font-semibold text-gray-900">sarah_styles:</span>
+                <span className="text-gray-700">Love this look! 😍</span>
               </div>
               <div className="flex space-x-2 text-sm">
-                <span className="font-semibold text-chunky">fashion_queen:</span>
-                <span>Where did you get that top?</span>
+                <span className="font-semibold text-gray-900">fashion_queen:</span>
+                <span className="text-gray-700">Where did you get that top?</span>
               </div>
             </div>
-            <div className="mt-2 flex space-x-2">
+            <div className="mt-3 flex space-x-2">
               <input 
                 type="text" 
                 placeholder="Add a comment..."
-                className="flex-1 text-sm bg-transparent border-none outline-none placeholder:text-muted-foreground"
+                className="flex-1 text-sm bg-gray-50 border border-gray-200 rounded-full px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder:text-gray-400"
               />
-              <Button variant="ghost" size="sm" className="text-[#FCACD7] text-sm font-medium">
+              <Button variant="ghost" size="sm" className="text-blue-500 text-sm font-medium px-4 py-2 hover:bg-blue-50 rounded-full">
                 Post
               </Button>
             </div>

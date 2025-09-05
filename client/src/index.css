@@ -146,4 +146,41 @@
     font-weight: 800;
     letter-spacing: -0.025em;
   }
+
+  /* Pinterest-style masonry grid */
+  .masonry-grid {
+    column-count: 2;
+    column-gap: 12px;
+    column-fill: balance;
+  }
+  
+  .pinterest-card {
+    break-inside: avoid;
+    margin-bottom: 12px;
+    width: 100%;
+    display: inline-block;
+  }
+  
+  /* Responsive masonry */
+  @media (max-width: 480px) {
+    .masonry-grid {
+      column-count: 2;
+      column-gap: 8px;
+    }
+    
+    .pinterest-card {
+      margin-bottom: 8px;
+    }
+  }
+  
+  @media (min-width: 768px) {
+    .masonry-grid {
+      column-count: 3;
+      column-gap: 16px;
+    }
+    
+    .pinterest-card {
+      margin-bottom: 16px;
+    }
+  }
 }
