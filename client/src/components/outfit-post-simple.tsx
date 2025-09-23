@@ -42,8 +42,8 @@ export default function OutfitPostSimple({ post }: OutfitPostProps) {
   };
 
   return (
-    <div className="relative w-full h-screen overflow-hidden group cursor-pointer">
-      <div className="relative w-full h-full">
+    <div className="flex justify-center p-4">
+      <div className="relative w-full max-w-md aspect-[4/5] overflow-hidden rounded-3xl shadow-lg group cursor-pointer">
         <img 
           src={post.imageUrl} 
           alt={post.caption || "Outfit post"} 
@@ -70,7 +70,7 @@ export default function OutfitPostSimple({ post }: OutfitPostProps) {
         </div>
         
         {/* Action buttons on the right */}
-        <div className="absolute bottom-20 right-3 z-10 flex flex-col gap-3">
+        <div className="absolute bottom-16 right-3 z-10 flex flex-col gap-3">
           <Button
             variant="ghost"
             size="sm"
@@ -139,7 +139,7 @@ export default function OutfitPostSimple({ post }: OutfitPostProps) {
         
         {/* Brand tagger overlay */}
         {showBrandTagger && (
-          <div className="absolute bottom-16 left-4 right-4 bg-black/50 backdrop-blur-sm rounded-lg p-4">
+          <div className="absolute bottom-12 left-3 right-3 bg-black/50 backdrop-blur-sm rounded-lg p-3">
             <div className="flex items-center justify-between mb-3">
               <h4 className="text-white font-medium text-sm">Tag brands in this outfit</h4>
               <Button
@@ -168,7 +168,7 @@ export default function OutfitPostSimple({ post }: OutfitPostProps) {
         )}
         
         {showComments && (
-          <div className="absolute bottom-16 left-4 right-4 bg-black/50 backdrop-blur-sm rounded-lg p-3">
+          <div className="absolute bottom-12 left-3 right-3 bg-black/50 backdrop-blur-sm rounded-lg p-3">
             <p className="text-white text-sm">Comments section</p>
           </div>
         )}
